@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Long-Tail Lifeline — Solana Token Survival Radar</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+         background: #0b0e14; color: #e6e9f0; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 32px 20px 56px; }
+  header h1 { margin: 0 0 4px; font-size: 30px; letter-spacing: .2px; }
+  header h1 .accent { color: #9945ff; }
+  header p.sub { margin: 0 0 24px; color: #9aa3b8; font-size: 14px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 28px; }
+  .card { background: #141926; border: 1px solid #232b3f; border-radius: 12px; padding: 14px 16px; }
+  .card .label { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: #8b94a9; }
+  .card .value { font-size: 24px; font-weight: 700; margin-top: 4px; }
+  .card .detail { font-size: 12px; color: #9aa3b8; margin-top: 2px; }
+  h2 { font-size: 19px; margin: 30px 0 10px; }
+  table { width: 100%; border-collapse: collapse; background: #11151f; border: 1px solid #232b3f;
+          border-radius: 12px; overflow: hidden; font-size: 13px; }
+  th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid #1d2436; vertical-align: middle; }
+  th { background: #171d2e; color: #aab3c8; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
+  tr:last-child td { border-bottom: none; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td.down { color: #ff6b6b; }
+  a.sym { color: #14f195; font-weight: 700; text-decoration: none; }
+  a.sym:hover { text-decoration: underline; }
+  .tname { display: block; color: #8b94a9; font-size: 11px; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+  .st-thriving { background: #0d3b2a; color: #14f195; }
+  .st-stable { background: #12314f; color: #5eb1ff; }
+  .st-dying { background: #4a3408; color: #ffb84d; }
+  .st-dead { background: #4a1216; color: #ff6b6b; }
+  .scorebar { display: inline-block; width: 56px; height: 6px; background: #232b3f; border-radius: 3px;
+              vertical-align: middle; margin-left: 6px; overflow: hidden; }
+  .scorefill { display: block; height: 100%; background: linear-gradient(90deg, #9945ff, #14f195); }
+  .spark { display: inline-flex; align-items: flex-end; gap: 2px; height: 26px; min-width: 60px; }
+  .spark .bar { display: inline-block; width: 5px; background: #5eb1ff; border-radius: 1px 1px 0 0; }
+  .muted { color: #8b94a9; }
+  footer { margin-top: 36px; color: #8b94a9; font-size: 12px; line-height: 1.6; }
+  footer code { color: #c9d2e4; }
+  .empty { padding: 18px; color: #9aa3b8; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Long-Tail <span class="accent">Lifeline</span></h1>
+    <p class="sub">Solana Token Survival Radar — an autonomous agent tracking how long newly launched
+    long-tail tokens actually live, using CoinGecko Onchain data. Generated 2026-12-09T00:39:36.896Z.</p>
+  </header>
+
+  <section class="cards">
+    <div class="card"><div class="label">Tokens tracked</div><div class="value">64</div>
+      <div class="detail">59 alive · 5 dead</div></div>
+    <div class="card"><div class="label">Still alive</div><div class="value">92.2%</div>
+      <div class="detail">not in the graveyard (yet)</div></div>
+    <div class="card"><div class="label">Median survival</div><div class="value">0m</div>
+      <div class="detail">birth → death, or age so far</div></div>
+    <div class="card"><div class="label">Biggest survivor</div>
+      <div class="value">ZEC</div>
+      <div class="detail">$2.85M liquidity · score 90</div></div>
+    <div class="card"><div class="label">Biggest collapse</div>
+      <div class="value">SATINU</div>
+      <div class="detail">-55.9% from $94.4k peak</div></div>
+  </section>
+
+  <h2>🟢 Survivors</h2>
+  <table>
+    <thead><tr><th>Token</th><th>Status</th><th class="num">Score</th><th class="num">Age</th>
+    <th class="num">First liq.</th><th class="num">Peak liq.</th><th class="num">Latest liq.</th>
+    <th class="num">Retention</th><th class="num">Vol 24h</th><th class="num">Vol trend</th><th>Liquidity history</th></tr></thead>
+    <tbody><tr>
+    <td><a class="sym" href="https://solscan.io/token/2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM" target="_blank" rel="noopener">CLAUDIA</a><span class="tname">Claudia</span></td>
+    <td><span class="badge st-thriving">THRIVING</span></td>
+    <td class="num"><strong>90</strong> <span class="scorebar"><span class="scorefill" style="width:90%"></span></span></td>
+    <td class="num">62.5d</td>
+    <td class="num">$518.0k</td>
+    <td class="num">$518.0k</td>
+    <td class="num">$513.5k</td>
+    <td class="num">99.1%</td>
+    <td class="num">$1.45M</td>
+    <td class="num">▲ +20%</td>
+    <td><span class="spark" aria-hidden="true"><span class="bar" style="height:100%" title="$518.0k"></span><span class="bar" style="height:99%" title="$513.5k"></span></span></td>
+  </tr>
+<tr>
+    <td><a class="sym" href="https://solscan.io/token/4CxjZyMNoF1p6eXHXHv1TWpS2X47CuUmLwtGe18spump" target="_blank" rel="noopener">mihao</a><span class="tname">ni hao cat</span></td>
+    <td><span class="badge st-thriving">THRIVING</span></td>
+    <td class="num"><strong>90</strong> <span class="scorebar"><span class="scorefill" style="width:90%"></span></span></td>
+    <td class="num">43.9d</td>
+    <td class="num">$222.6k</td>
+    <td class="num">$223.6k</td>
+    <td class="num">$223.6k</td>
+    <td class="num">100%</td>
+    <td class="num">$612.2k</td>
+    <td class="num">▼ -10%</td>
+    <td><span class="spark" aria-hidden="true"><span class="bar" style="height:100%" title="$222.6k"></span><span class="bar" style="height:100%" title="$223.6k"></span></span></td>
+  </tr>
+<tr>
+    <td><a class="sym" href="https://solscan.io/token/CM65K38bqGePYkNQBjGRRDYMhyxgh9xTQg2HPQTFpump" target="_blank" rel="noopener">Pois</a><span class="tname">Pois</span></td>
+    <td><span class="badge st-thriving">THRIVING</span></td>
+    <td class="num"><strong>90</strong> <span class="scorebar"><span class="scorefill" style="width:90%"></span></span></td>
+    <td class="num">439.0d</td>
+    <td class="num">$118.5k</td>
+    <td class="num">$118.5k</td>
+    <td class="num">$118.5k</td>
+    <td class="num">100%</td>
+    <td class="num">$604.7k</td>
+    <td class="num">–</td>
+    <td><span class="spark" aria-hidden="true"><span class="bar" style="height:100%" title="$118.5k"></span></span></td>
+  </tr>
+<tr>
+    <td><a class="sym" href="https://solscan.io/token/FZqdw6oSDCbHtKYxmhnfbi97SnyVy8jaYpdCoMrrjKa2" target="_blank" rel="noopener">Pistacio</a><span class="tname">Pistacio</span></td>
+    <td><span class="badge st-thriving">THRIVING</span></td>
+    <td class="num"><strong>90</strong> <span class="scorebar"><span class="scorefill" style="width:90%"></span></span></td>
+    <td class="num">104.8d</td>
+    <td class="num">$40.8k</td>
+    <td class="num">$41.0k</td>
+    <td class="num">$41.0k</td>
+    <td class="num">100%</td>
+    <td class="num">$422.5k</td>
+    <td class="num">▼ -52%</td>
+    <td><span class="spark" aria-hidden="true"><span class="bar" style="height:100%" title="$40.8k"></span><span class="bar" style="height:100%" title="$41.0k"></span></span></td>
+  </tr>
+<tr>
+    <td><a class="sym" href="https://solscan.io/token/A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS" target="_blank" rel="noopener">ZEC</a><span class="tname">Zcash</span></td>
+    <td><span class="badge st-thriving">THRIVING</span></td>
+    <td class="num"><strong>90</strong> <span class="scorebar"><span class="scorefill" style="width:90%"></span></span></td>
+    <td class="num">213.1d</td>
+    <td class="num">$2.85M</td>
+    <td class="num">$2.85M</td>
+    <td class="num">$2.85M</td>
+    <td class="num">100%</td>
+    <td class="num">$11.84M</td>
+    <td class="num">–</td>
+    <td><span class="spark" aria-hidden="true"><span class="bar" style="height:100%" title="$2.85M"></span></span></td>
+  </tr>
+<tr>
+    <td><a class="sym" href="https://solscan.io/token/ngwxpGYdkauMcxLFrNTKp8qBgK7JV53zVvd7F2spump" target="_blank" rel="noopener">duh</a><span class="tname">duh</span></td>
+    <td><span class="badge st-thriving">THRIVING</span></td>
+    <td class="num"><strong>90</strong> <span class="scorebar"><span class="scorefill" style="width:90%"></span></span></td>
+    <td class="num">27.5d</td>
+    <td class="num">$28.1k</td>
+    <td class="num">$28.1k</td>
+    <td class="num">$28.1k</td>
+    <td class="num">100%</td>
+    <td class="num">$323.1k</td>
+    <td class="num">–</td>
+    <td><span class="spark" aria-hidden="true"><span class="bar" style="height:100%" title="$28.1k"></span></span></td>
+  </tr>
+<tr>
+    <td><a class="sym" href="https://solscan.io/token/HsRpHQn6VbyMs5b5j5SV6xQ2VvpvvCCzu19GjytVSCoz" target="_blank" rel="noopener">STRK</a><span class="tname">STRK</span></td>
+    <td><span class="badge st-thriving">THRIVING</span></td>
+    <td class="num"><strong>90</strong> <span class="scorebar"><span class="scorefill" style="width:90%"></span></span></td>
+    <td class="num">326.5d</td>
+    <td class="num">$242.2k</td>
+    <td class="num">$242.2k</td>
+    <td class="num">$242.2k</td>
+    <td class="num">100%</td>
+    <td class="num">$1.49M</td>
+    <td class="num">–</td>
+    <td><span class="spark" aria-hidden="true"><span class="bar" style="height:100%" title="$242.2k"></span></span></td>
+  </tr>
+<tr>
+    <td><a class="sym" href="https://solscan.io/token/9Pq7aLAbhDG2tTnS22cm6kuysZVcZpLFE368HWuypump" target="_blank" rel="noopener">JOB</a><span class="tname">DogWifJob</span></td>
+    <td><span class="badge st-thriving">THRIVING</span></td>
+    <td class="num"><strong>90</strong> <span class="scorebar"><span class="scorefill" style="width:90%"></span></span></td>
+    <td class="num">41.8d</td>
+    <td class="num">$215.4k</td>
+    <td class="num">$219.0k</td>
+    <td class="num">$219.0k</td>
+    <td class="num">100%</td>
+    <td class="num">$1.06M</td>
+    <td class="num">▼ -4%</td>
+    <td><span class="spark" aria-hidden="true"><span class="bar" style="height:98%" title="$215.4k"></span><span class="bar" style="height:100%" title="$219.0k"></span></span></td>
+  </tr>
+<tr>
+    <td><a class="sym" href="https://solscan.io/token/2nP9yKQNSGQy851iyawDvBkzkK2R2aqKArQCKc2gpump" target="_blank" rel="noopener">PsyopAnime</a><span class="tname">PsyopAnime</span></td>
+    <td><span class="badge st-thriving">THRIVING</span></td>
+    <td class="num"><strong>90</strong> <span class="scorebar"><span class="scorefill" style="width:90%"></span></span></td>
+    <td class="num">332.5d</td>
+    <td class="num">$117.9k</td>
+    <td class="num">$117.9k</td>
+    <td class="num">$117.9k</td>
+    <td class="num">100%</td>
+    <td class="num">$769.8k</td>
+    <td class="num">–</td>
+    <td><span class="spark" aria-hidden="true"><span class="bar" style="height:100%" title="$117.9k"></span></span></td>
+  </tr>
+<tr>
+    <td><a class="sym" href="https://solscan.io/token/6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx" target="_blank" rel="noopener">STONK</a><span class="tname">STONK</span></td>
+    <td><span class="badge st-thriving">THRIVING</span></td>
+    <td class="num"><strong>90</strong> <span class="scorebar"><span class="scorefill" style="width:90%"></span></span></td>
+    <td class="num">118.1d</td>
+    <td class="num">$450.2k</td>
+    <td class="num">$920.8k</td>
+    <td class="num">$920.8k</td>
+    <td class="num">100%</td>
+    <td class="num">$1.94M</td>
+    <td class="num">▲ +47%</td>
+    <td><span class="spark" aria-hidden="true"><span class="bar" style="height:49%" title="$450.2k"></span><span class="bar" style="height:100%" title="$920.8k"></span></span></td>
+  </tr>
+<tr>
+    <td><a class="sym" href="https://solscan.io/token/h649hRTwuLGWh68BzEq8EZqburVdLoiX8ckRcV3pump" target="_blank" rel="noopener">LIANG</a><span class="tname">Justice for Liang Jie Cai</span></td>
+    <td><span class="badge st-thriving">THRIVING</span></td>
+    <td class="num"><strong>90</strong> <span class="scorebar"><span class="scorefill" style="width:90%"></span></span></td>
+    <td class="num">5.5d</td>
+    <td class="num">$44.8k</td>
+    <td class="num">$44.8k</td>
+    <td class="num">$44.8k</td>
+    <td class="num">100%</td>
+    <td class="num">$1.43M</td>
+    <td class="num">–</td>
+    <td><span class="spark" aria-hidden="true"><span class="bar" style="height:100%" title="$44.8k"></span></span></td>
+  </tr>
+<tr>
+    <td><a class="sym" href="https://solscan.io/token/8TiMkgvsrat9tM2esko8zVTt99LZLpefUM4SnZaziXaQ" target="_blank" rel="noopener">QI</a><span class="tname">Quantum Inu</span></td>
+    <td><span class="badge st-thriving">THRIVING</span></td>
+    <td class="num"><strong>88</strong> <span class="scorebar"><span class="scorefill" style="width:88%"></span></span></td>
+    <td class="num">60.4d</td>
+    <td class="num">$95.6k</td>
+    <td class="num">$95.6k</td>
+    <td class="num">$89.7k</td>
+    <td class="num">93.8%</td>
+    <td class="num">$137.0k</td>
+    <td class="num">▼ -19%</td>
+    <td><span class="spark" aria-hidden="true"><span class="bar" style="height:100%" title="$95.6k"></span><span class="bar" style="height:94%" title="$89.7k"></span></span></td>
+  </tr>
+<tr>
+    <td><a class="sym" href="https://solscan.io/token/7K52aYQW9rWGjwZmQ7o2d1P6E7bji6hSMsqaLy5EcxLh" target="_blank" rel="noopener">PQC</a><span class="tname">pqc.market</span></td>
+    <td><span class="badge st-thriving">THRIVING</span></td>
+    <td class="num"><strong>87</strong> <span class="scorebar"><span class="scorefill" style="width:87%"></span></span></td>
+    <td class="num">61.5d</td>
+    <td class="num">$32.9k</td>
+    <td class="num">$32.9k</td>
+    <td class="num">$30.0k</td>
+    <td class="num">91.3%</td>
+    <td class="num">$74.2k</td>
+    <td class="num">▼ -16%</td>
+    <td><span class="spark" aria-hidden="true"><span class="bar" style="height:100%" title="$32.9k"></span><span class="bar" style="height:91%" title="$30.0k"></span></span></td>
+  </tr>
+<tr>
+    <td><a class="sym" href="https://solscan.io/token/DKu9kykSfbN5LBfFXtNNDPaX35o4Fv6vJ9FKk7pZpump" target="_blank" rel="noopener">AVA</a><span class="tname">Ava AI</span></td>
+    <td><span class="badge st-thriving">THRIVING</span></td>
+    <td class="num"><strong>86</strong> <span class="scorebar"><span class="scorefill" style="width:86%"></span></span></td>
+    <td class="num">754.8d</td>
+    <td class="num">$979.8k</td>
+    <td class="num">$979.8k</td>
+    <td class="num">$969.3k</td>
+    <td class="num">98.9%</td>
+    <td class="num">$1.21M</td>
+    <td class="num">▲ +4%</td>
+    <td><span class="spark" aria-hidden="true"><span class="bar" style="height:100%" title="$979.8k"></span><span class="bar" style="height:99%" title="$969.3k"></span></span></td>
+  </tr>
+<tr>
+    <td><a class="sym" href="https://solscan.io/token/CiYjMv6g6QvsAExDtdpcHPraCcZPRNu28Fad4ekEETCH" target="_blank" rel="noopener">BITCOINER</a><span class="tname">Bitcoiner</span></td>
+    <td><span class="badge st-thriving">THRIVING</span></td>
+    <td class="num"><strong>78</strong> <span class="scorebar"><span class="scorefill" style="width:78%"></span></span></td>
+    <td class="num">36.8h</td>
+    <td class="num">$34.3k</td>
+    <td class="num">$35.2k</td>
+    <td class="num">$35.2k</td>
+    <td class="num">100%</td>
+    <td class="num">$696.7k</td>
+    <td class="num">▼ -36%</td>
+    <td><span class="spark" aria-hidden="true"><span class="bar" style="height:97%" title="$34.3k"></span><span class="bar" style="height:100%" title="$35.2k"></span></span></td>
+  </tr>
+<tr>
+    <td><a class="sym" href="https://solscan.io/token/6XEE4YaxNArfMdh9KMqen9UgpwuMSCydY2mB5o31pump" target="_blank" rel="noopener">QBTC</a><span class="tname">QUANTUM SAFE BITCOIN</span></td>
+    <td><span class="badge st-thriving">THRIVING</span></td>
+    <td class="num"><strong>76</strong> <span class="scorebar"><span class="scorefill" style="width:76%"></span></span></td>
+    <td class="num">45.0h</td>
+    <td class="num">$14.1k</td>
+    <td class="num">$14.1k</td>
+    <td class="num">$12.8k</td>
+    <td class="num">91.1%</td>
+    <td class="num">$111.9k</td>
+    <td class="num">▼ -45%</td>
+    <td><span class="spark" aria-hidden="true"><span class="bar" style="height:100%" title="$14.1k"></span><span class="bar" style="height:91%" title="$12.8k"></span></span></td>
+  </tr>
+<tr>
+    <td><a class="sym" href="https://solscan.io/token/6SjiDj8z9BrMdUCiYAYbJ4pqGM2ofpgWpKd8fuTG1qu8" target="_blank" rel="noopener">Poppy</a><span class="tname">Justice For Poppy</span></td>
+    <td><span class="badge st-thriving">THRIVING</span></td>
+    <td class="num"><strong>75</strong> <span class="scorebar"><span class="scorefill" style="width:75%"></span></span></td>
+    <td class="num">22.4h</td>
+    <td class="num">$37.5k</td>
+    <td class="num">$40.8k</td>
+    <td class="num">$40.8k</td>
+    <td class="num">100%</td>
+    <td class="num">$2.60M</td>
+    <td class="num">▲ +8%</td>
+    <td><span class="spark" aria-hidden="true"><span class="bar" style="height:92%" title="$37.5k"></span><span class="bar" style="height:100%" title="$40.8k"></span></span></td>
+  </tr>
+<tr>
+    <td><a class="sym" href="https://solscan.io/token/2V1VcRwbu9qpdfApnZ8iMwX8dTjZJK8eRy55jR5Upump" target="_blank" rel="noopener">Blip</a><span class="tname">Blip</span></td>
+    <td><span class="badge st-thriving">THRIVING</span></td>
+    <td class="num"><strong>74</strong> <span class="scorebar"><span class="scorefill" style="width:74%"></span></span></td>
+    <td class="num">2.1d</td>
+    <td class="num">$48.6k</td>
+    <td class="num">$48.6k</td>
+    <td class="num">$40.6k</td>
+    <td class="num">83.6%</td>
+    <td class="num">$393.9k</td>
+    <td class="num">▼ -43%</td>
+    <td><span class="spark" aria-hidden="true"><span class="bar" style="height:100%" title="$48.6k"></span><span class="bar" style="height:84%" title="$40.6k"></span></span></td>
+  </tr>
+<tr>
+    <td><a class="sym" href="https://solscan.io/token/4it4auVMDWy5Bf4VhvYPhfV4LERvei5sTmyeKm5fj1Ru" target="_blank" rel="noopener">SANTAHAT</a><span class="tname">Santa Hat</span></td>
+    <td><span class="badge st-thriving">THRIVING</span></td>
+    <td class="num"><strong>74</strong> <span class="scorebar"><span class="scorefill" style="width:74%"></span></span></td>
+    <td class="num">20.6h</td>
+    <td class="num">$30.8k</td>
+    <td class="num">$30.8k</td>
+    <td class="num">$30.5k</td>
+    <td class="num">98.8%</td>
+    <td class="num">$3.17M</td>
+    <td class="num">▲ +7%</td>
+    <td><span class="spark" aria-hidden="true"><span class="bar" style="height:100%" title="$30.8k"></span><span class="bar" style="height:99%" title="$30.5k"></span></span></td>
+  </tr>
+<tr>
+    <td><a class="sym" href="https://solscan.io/token/Ai66LHZG9MCzg1WKdawwqduVAXpNDUuV8M3uyq5ppump" target="_blank" rel="noopener">CATE</a><span class="tname">Catecoin</span></td>
+    <td><span class="badge st-thriving">THRIVING</span></td>
+    <td class="num"><strong>74</strong> <span class="scorebar"><span class="scorefill" style="width:74%"></span></span></td>
+    <td class="num">134.9d</td>
+    <td class="num">$1.24M</td>
+    <td class="num">$1.26M</td>
+    <td class="num">$1.26M</td>
+    <td class="num">100%</td>
+    <td class="num">$364.2k</td>
+    <td class="num">▲ +1%</td>
+    <td><span class="spark" aria-hidden="true"><span class="bar" style="height:98%" title="$1.24M"></span><span class="bar" style="height:100%" title="$1.26M"></span></span></td>
+  </tr>
+<tr>
+    <td><a class="sym" href="https://solscan.io/token/Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk" target="_blank" rel="noopener">USELESS</a><span class="tname">USELESS COIN</span></td>
+    <td><span class="badge st-thriving">THRIVING</span></td>
+    <td class="num"><strong>74</strong> <span class="scorebar"><span class="scorefill" style="width:74%"></span></span></td>
+    <td class="num">221.2d</td>
+    <td class="num">$2.28M</td>
+    <td class="num">$2.28M</td>
+    <td class="num">$2.28M</td>
+    <td class="num">100%</td>
+    <td class="num">$664.9k</td>
+    <td class="num">–</td>
+    <td><span class="spark" aria-hidden="true"><span class="bar" style="height:100%" title="$2.28M"></span></span></td>
+  </tr>
+<tr>
+    <td><a class="sym" href="https://solscan.io/token/HaPNBJRytrx27CxZAppiFPbP5JAHzSXHAXfiHKhhpump" target="_blank" rel="noopener">LAURA</a><span class="tname">Forever Laura</span></td>
+    <td><span class="badge st-thriving">THRIVING</span></td>
+    <td class="num"><strong>73</strong> <span class="scorebar"><span class="scorefill" style="width:73%"></span></span></td>
+    <td class="num">37.1h</td>
+    <td class="num">$2.4k</td>
+    <td class="num">$2.4k</td>
+    <td class="num">$2.1k</td>
+    <td class="num">87.6%</td>
+    <td class="num">$862.9k</td>
+    <td class="num">▼ -45%</td>
+    <td><span class="spark" aria-hidden="true"><span class="bar" style="height:100%" title="$2.4k"></span><span class="bar" style="height:88%" title="$2.1k"></span></span></td>
+  </tr>
+<tr>
+    <td><a class="sym" href="https://solscan.io/token/Hg5Ja55T5wESq4vyFoiVCMeHXtGyVA69X2UHq8hgpump" target="_blank" rel="noopener">baton</a><span class="tname">baton</span></td>
+    <td><span class="badge st-thriving">THRIVING</span></td>
+    <td class="num"><strong>72</strong> <span class="scorebar"><span class="scorefill" style="width:72%"></span></span></td>
+    <td class="num">89.7d</td>
+    <td class="num">$286.0k</td>
+    <td class="num">$286.0k</td>
+    <td class="num">$286.0k</td>
+    <td class="num">100%</td>
+    <td class="num">$50.2k</td>
+    <td class="num">–</td>
+    <td><span class="spark" aria-hidden="true"><span class="bar" style="height:100%" title="$286.0k"></span></span></td>
+  </tr>
+<tr>
+    <td><a class="sym" href="https://solscan.io/token/HKDiiz2tujf5k2Uj1SDoRkEYssYyuNzSfQ9WT64Xpump" target="_blank" rel="noopener">WHATUP</a><span class="tname">The Boyz</span></td>
+    <td><span class="badge st-thriving">THRIVING</span></td>
+    <td class="num"><strong>70</strong> <span class="scorebar"><span class="scorefill" style="width:70%"></span></span></td>
+    <td class="num">0m</td>
+    <td class="num">$1.8k</td>
+    <td class="num">$1.8k</td>
+    <td class="num">$1.8k</td>
+    <td class="num">100%</td>
+    <td class="num">$4.0k</td>
+    <td class="num">–</td>
+    <td><span class="spark" aria-hidden="true"><span class="bar" style="height:100%" title="$1.8k"></span></span></td>
+  </tr>
+<tr>
+    <td><a class="sym" href="https://solscan.io/token/SnfhFcPg7LqbgqQ54jBgXPHsuJoaSUib7TB3crEpump" target="_blank" rel="noopener">SirPump</a><span class="tname">Official Callout Arc</span></td>
+    <td><span class="badge st-thriving">THRIVING</span></td>
+    <td class="num"><strong>70</strong> <span class="scorebar"><span class="scorefill" style="width:70%"></span></span></td>
+    <td class="num">0m</td>
+    <td class="num">$1.7k</td>
+    <td class="num">$1.7k</td>
+    <td class="num">$1.7k</td>
+    <td class="num">100%</td>
+    <td class="num">$7.0k</td>
+    <td class="num">–</td>
+    <td><span class="spark" aria-hidden="true"><span class="bar" style="height:100%" title="$1.7k"></span></span></td>
+  </tr>
+<tr>
+    <td><a class="sym" href="https://solscan.io/token/BRYQS2wuSHhV4uc9o9ob69Ghc1boSzhp75pVhKkupump" target="_blank" rel="noopener">CYBORG</a><span class="tname">Liang Jie Cyborg</span></td>
+    <td><span class="badge st-thriving">THRIVING</span></td>
+    <td class="num"><strong>70</strong> <span class="scorebar"><span class="scorefill" style="width:70%"></span></span></td>
+    <td class="num">0m</td>
+    <td class="num">$2.4k</td>
+    <td class="num">$2.4k</td>
+    <td class="num">$2.4k</td>
+    <td class="num">100%</td>
+    <td class="num">$3.8k</td>
+    <td class="num">–</td>
+    <td><span class="spark" aria-hidden="true"><span class="bar" style="height:100%" title="$2.4k"></span></span></td>
+  </tr>
+<tr>
+    <td><a class="sym" href="https://solscan.io/token/2mxLfryaLpucCiGThxM3RQoC67hP3kQAyyc2rKYopump" target="_blank" rel="noopener">WHATUP</a><span class="tname">The Boyz</span></td>
+    <td><span class="badge st-thriving">THRIVING</span></td>
+    <td class="num"><strong>70</strong> <span class="scorebar"><span class="scorefill" style="width:70%"></span></span></td>
+    <td class="num">0m</td>
+    <td class="num">$3.2k</td>
+    <td class="num">$3.2k</td>
+    <td class="num">$3.2k</td>
+    <td class="num">100%</td>
+    <td class="num">$6.9k</td>
+    <td class="num">–</td>
+    <td><span class="spark" aria-hidden="true"><span class="bar" style="height:100%" title="$3.2k"></span></span></td>
+  </tr>
+<tr>
+    <td><a class="sym" href="https://solscan.io/token/LyNiDm5yx3gXuHKSwj1igzkKAULv3ffobnYHnqApump" target="_blank" rel="noopener">Memeless</a><span class="tname">Lack Of Memes</span></td>
+    <td><span class="badge st-thriving">THRIVING</span></td>
+    <td class="num"><strong>70</strong> <span class="scorebar"><span class="scorefill" style="width:70%"></span></span></td>
+    <td class="num">0m</td>
+    <td class="num">$3.5k</td>
+    <td class="num">$3.5k</td>
+    <td class="num">$3.5k</td>
+    <td class="num">100%</td>
+    <td class="num">$7.9k</td>
+    <td class="num">–</td>
+    <td><span class="spark" aria-hidden="true"><span class="bar" style="height:100%" title="$3.5k"></span></span></td>
+  </tr>
+<tr>
+    <td><a class="sym" href="https://solscan.io/token/HMb24KsJCB9JPNDyyeud61oDZ3wktXHmtHZd6Afjpump" target="_blank" rel="noopener">Donut</a><span class="tname">Anon Donut</span></td>
+    <td><span class="badge st-thriving">THRIVING</span></td>
+    <td class="num"><strong>69</strong> <span class="scorebar"><span class="scorefill" style="width:69%"></span></span></td>
+    <td class="num">0m</td>
+    <td class="num">$1.7k</td>
+    <td class="num">$1.7k</td>
+    <td class="num">$1.7k</td>
+    <td class="num">100%</td>
+    <td class="num">$2.3k</td>
+    <td class="num">–</td>
+    <td><span class="spark" aria-hidden="true"><span class="bar" style="height:100%" title="$1.7k"></span></span></td>
+  </tr>
+<tr>
+    <td><a class="sym" href="https://solscan.io/token/E8QqCj2MWBgVei8Bo31pGa7wMHCMjntS8hmp4MJUiJhn" target="_blank" rel="noopener">CHIMP</a><span class="tname">Chimpin Out</span></td>
+    <td><span class="badge st-thriving">THRIVING</span></td>
+    <td class="num"><strong>68</strong> <span class="scorebar"><span class="scorefill" style="width:68%"></span></span></td>
+    <td class="num">0m</td>
+    <td class="num">$2.2k</td>
+    <td class="num">$2.2k</td>
+    <td class="num">$2.2k</td>
+    <td class="num">100%</td>
+    <td class="num">$2.9k</td>
+    <td class="num">–</td>
+    <td><span class="spark" aria-hidden="true"><span class="bar" style="height:100%" title="$2.2k"></span></span></td>
+  </tr>
+<tr>
+    <td><a class="sym" href="https://solscan.io/token/6MYNQANFzhWaBkTtLQiueWNmjwL4idZoEhMbiWwFpump" target="_blank" rel="noopener">fire</a><span class="tname">Through the fire</span></td>
+    <td><span class="badge st-thriving">THRIVING</span></td>
+    <td class="num"><strong>68</strong> <span class="scorebar"><span class="scorefill" style="width:68%"></span></span></td>
+    <td class="num">0m</td>
+    <td class="num">$1.9k</td>
+    <td class="num">$1.9k</td>
+    <td class="num">$1.9k</td>
+    <td class="num">100%</td>
+    <td class="num">$2.5k</td>
+    <td class="num">–</td>
+    <td><span class="spark" aria-hidden="true"><span class="bar" style="height:100%" title="$1.9k"></span></span></td>
+  </tr>
+<tr>
+    <td><a class="sym" href="https://solscan.io/token/9MEWRn5wnjMfD7iBWPKdzaSE7jvnsL118k5scM79pump" target="_blank" rel="noopener">PQM</a><span class="tname">Post-Quantum Meme</span></td>
+    <td><span class="badge st-thriving">THRIVING</span></td>
+    <td class="num"><strong>68</strong> <span class="scorebar"><span class="scorefill" style="width:68%"></span></span></td>
+    <td class="num">0m</td>
+    <td class="num">$3.9k</td>
+    <td class="num">$3.9k</td>
+    <td class="num">$3.9k</td>
+    <td class="num">100%</td>
+    <td class="num">$5.3k</td>
+    <td class="num">–</td>
+    <td><span class="spark" aria-hidden="true"><span class="bar" style="height:100%" title="$3.9k"></span></span></td>
+  </tr>
+<tr>
+    <td><a class="sym" href="https://solscan.io/token/5yAjDFhFfaLc4chVHQBPrEnZipBWBKXi47Jr2SAFpump" target="_blank" rel="noopener">LONGCAT</a><span class="tname">LONGCAT</span></td>
+    <td><span class="badge st-thriving">THRIVING</span></td>
+    <td class="num"><strong>62</strong> <span class="scorebar"><span class="scorefill" style="width:62%"></span></span></td>
+    <td class="num">0m</td>
+    <td class="num">$1.2k</td>
+    <td class="num">$1.2k</td>
+    <td class="num">$1.2k</td>
+    <td class="num">100%</td>
+    <td class="num">$1.0k</td>
+    <td class="num">–</td>
+    <td><span class="spark" aria-hidden="true"><span class="bar" style="height:100%" title="$1.2k"></span></span></td>
+  </tr>
+<tr>
+    <td><a class="sym" href="https://solscan.io/token/DuXvDMcMMuSoLaTyaPyid9XtATwJd44wFCCPKXwfpump" target="_blank" rel="noopener">GT$$$$$AA</a><span class="tname">GTAAAA66666666666666666</span></td>
+    <td><span class="badge st-thriving">THRIVING</span></td>
+    <td class="num"><strong>59</strong> <span class="scorebar"><span class="scorefill" style="width:59%"></span></span></td>
+    <td class="num">0m</td>
+    <td class="num">$1.4k</td>
+    <td class="num">$1.4k</td>
+    <td class="num">$1.4k</td>
+    <td class="num">100%</td>
+    <td class="num">$933</td>
+    <td class="num">–</td>
+    <td><span class="spark" aria-hidden="true"><span class="bar" style="height:100%" title="$1.4k"></span></span></td>
+  </tr>
+<tr>
+    <td><a class="sym" href="https://solscan.io/token/G4dRpGNebYNNnUQS8j62Jnxj7PaXWneU9zCQmkynD96h" target="_blank" rel="noopener">ALM</a><span class="tname">Asian Lives Matter</span></td>
+    <td><span class="badge st-thriving">THRIVING</span></td>
+    <td class="num"><strong>59</strong> <span class="scorebar"><span class="scorefill" style="width:59%"></span></span></td>
+    <td class="num">0m</td>
+    <td class="num">$12.6k</td>
+    <td class="num">$12.6k</td>
+    <td class="num">$12.6k</td>
+    <td class="num">100%</td>
+    <td class="num">$8.9k</td>
+    <td class="num">–</td>
+    <td><span class="spark" aria-hidden="true"><span class="bar" style="height:100%" title="$12.6k"></span></span></td>
+  </tr>
+<tr>
+    <td><a class="sym" href="https://solscan.io/token/DmUwhPTLZVK2gLRrqnDBzVgz5P333nuWMzvh7xV8kbgS" target="_blank" rel="noopener">nigger</a><span class="tname">niggercoin</span></td>
+    <td><span class="badge st-thriving">THRIVING</span></td>
+    <td class="num"><strong>57</strong> <span class="scorebar"><span class="scorefill" style="width:57%"></span></span></td>
+    <td class="num">0m</td>
+    <td class="num">$1.6k</td>
+    <td class="num">$1.6k</td>
+    <td class="num">$1.6k</td>
+    <td class="num">100%</td>
+    <td class="num">$885</td>
+    <td class="num">–</td>
+    <td><span class="spark" aria-hidden="true"><span class="bar" style="height:100%" title="$1.6k"></span></span></td>
+  </tr>
+<tr>
+    <td><a class="sym" href="https://solscan.io/token/DyxFTV8k8RnwoSNgjHuRg3fdZRdcruFzQztzAoua1yHd" target="_blank" rel="noopener">nigger</a><span class="tname">niggercoin</span></td>
+    <td><span class="badge st-thriving">THRIVING</span></td>
+    <td class="num"><strong>56</strong> <span class="scorebar"><span class="scorefill" style="width:56%"></span></span></td>
+    <td class="num">0m</td>
+    <td class="num">$1.4k</td>
+    <td class="num">$1.4k</td>
+    <td class="num">$1.4k</td>
+    <td class="num">100%</td>
+    <td class="num">$630</td>
+    <td class="num">–</td>
+    <td><span class="spark" aria-hidden="true"><span class="bar" style="height:100%" title="$1.4k"></span></span></td>
+  </tr>
+<tr>
+    <td><a class="sym" href="https://solscan.io/token/DkPZzESTJ5WzxTGAv9h8aqCZU5G9DCKaCujc4U9Xpump" target="_blank" rel="noopener">STRN</a><span class="tname">Saturn</span></td>
+    <td><span class="badge st-thriving">THRIVING</span></td>
+    <td class="num"><strong>56</strong> <span class="scorebar"><span class="scorefill" style="width:56%"></span></span></td>
+    <td class="num">0m</td>
+    <td class="num">$3.1k</td>
+    <td class="num">$3.1k</td>
+    <td class="num">$3.1k</td>
+    <td class="num">100%</td>
+    <td class="num">$1.5k</td>
+    <td class="num">–</td>
+    <td><span class="spark" aria-hidden="true"><span class="bar" style="height:100%" title="$3.1k"></span></span></td>
+  </tr>
+<tr>
+    <td><a class="sym" href="https://solscan.io/token/Cjh5ieu6TCXbq2NXJaCDZNo46VCgFeGg75dfdm7LaRJH" target="_blank" rel="noopener">Frog</a><span class="tname">Frog Coin</span></td>
+    <td><span class="badge st-thriving">THRIVING</span></td>
+    <td class="num"><strong>56</strong> <span class="scorebar"><span class="scorefill" style="width:56%"></span></span></td>
+    <td class="num">0m</td>
+    <td class="num">$33.2k</td>
+    <td class="num">$33.2k</td>
+    <td class="num">$33.2k</td>
+    <td class="num">100%</td>
+    <td class="num">$15.2k</td>
+    <td class="num">–</td>
+    <td><span class="spark" aria-hidden="true"><span class="bar" style="height:100%" title="$33.2k"></span></span></td>
+  </tr>
+<tr>
+    <td><a class="sym" href="https://solscan.io/token/wjtfbqJa2fGybxjmL7gqft2fW8S7mBRnx6aXDNTpump" target="_blank" rel="noopener">SATINU</a><span class="tname">Satoshi Inu</span></td>
+    <td><span class="badge st-stable">STABLE</span></td>
+    <td class="num"><strong>55</strong> <span class="scorebar"><span class="scorefill" style="width:55%"></span></span></td>
+    <td class="num">33.0h</td>
+    <td class="num">$94.4k</td>
+    <td class="num">$94.4k</td>
+    <td class="num">$41.7k</td>
+    <td class="num">44.1%</td>
+    <td class="num">$2.43M</td>
+    <td class="num">▼ -5%</td>
+    <td><span class="spark" aria-hidden="true"><span class="bar" style="height:100%" title="$94.4k"></span><span class="bar" style="height:44%" title="$41.7k"></span></span></td>
+  </tr>
+<tr>
+    <td><a class="sym" href="https://solscan.io/token/CutqcFjPoYjKsWGsdykQSfY4mAEvqDMT3rPj24umpump" target="_blank" rel="noopener">JENSEN</a><span class="tname">Jensen Is Back</span></td>
+    <td><span class="badge st-thriving">THRIVING</span></td>
+    <td class="num"><strong>54</strong> <span class="scorebar"><span class="scorefill" style="width:54%"></span></span></td>
+    <td class="num">0m</td>
+    <td class="num">$2.2k</td>
+    <td class="num">$2.2k</td>
+    <td class="num">$2.2k</td>
+    <td class="num">100%</td>
+    <td class="num">$626</td>
+    <td class="num">–</td>
+    <td><span class="spark" aria-hidden="true"><span class="bar" style="height:100%" title="$2.2k"></span></span></td>
+  </tr>
+<tr>
+    <td><a class="sym" href="https://solscan.io/token/G2hbzumrfPZT6GNoE5wXVjKz5FNXBxznspPhFfdTpump" target="_blank" rel="noopener">fomo</a><span class="tname">fomo</span></td>
+    <td><span class="badge st-thriving">THRIVING</span></td>
+    <td class="num"><strong>54</strong> <span class="scorebar"><span class="scorefill" style="width:54%"></span></span></td>
+    <td class="num">0m</td>
+    <td class="num">$2.1k</td>
+    <td class="num">$2.1k</td>
+    <td class="num">$2.1k</td>
+    <td class="num">100%</td>
+    <td class="num">$573</td>
+    <td class="num">–</td>
+    <td><span class="spark" aria-hidden="true"><span class="bar" style="height:100%" title="$2.1k"></span></span></td>
+  </tr>
+<tr>
+    <td><a class="sym" href="https://solscan.io/token/EJLk12BpJGiufvACfDdbe12hFES7aETgCag1Pfewpump" target="_blank" rel="noopener">TobyFox</a><span class="tname">Toby Fox Straight Reveal</span></td>
+    <td><span class="badge st-thriving">THRIVING</span></td>
+    <td class="num"><strong>54</strong> <span class="scorebar"><span class="scorefill" style="width:54%"></span></span></td>
+    <td class="num">0m</td>
+    <td class="num">$1.6k</td>
+    <td class="num">$1.6k</td>
+    <td class="num">$1.6k</td>
+    <td class="num">100%</td>
+    <td class="num">$467</td>
+    <td class="num">–</td>
+    <td><span class="spark" aria-hidden="true"><span class="bar" style="height:100%" title="$1.6k"></span></span></td>
+  </tr>
+<tr>
+    <td><a class="sym" href="https://solscan.io/token/HpYBRgPW1p5psfu6z4cBqECa5wsvYcVJXZoZvV99pump" target="_blank" rel="noopener">LP</a><span class="tname">LP</span></td>
+    <td><span class="badge st-thriving">THRIVING</span></td>
+    <td class="num"><strong>53</strong> <span class="scorebar"><span class="scorefill" style="width:53%"></span></span></td>
+    <td class="num">0m</td>
+    <td class="num">$1.4k</td>
+    <td class="num">$1.4k</td>
+    <td class="num">$1.4k</td>
+    <td class="num">100%</td>
+    <td class="num">$281</td>
+    <td class="num">–</td>
+    <td><span class="spark" aria-hidden="true"><span class="bar" style="height:100%" title="$1.4k"></span></span></td>
+  </tr>
+<tr>
+    <td><a class="sym" href="https://solscan.io/token/J7GrxdNrsVtNfJEfMytUacXPQPmou7sF3vxhJchypump" target="_blank" rel="noopener">COACH</a><span class="tname">Coach Fat</span></td>
+    <td><span class="badge st-thriving">THRIVING</span></td>
+    <td class="num"><strong>52</strong> <span class="scorebar"><span class="scorefill" style="width:52%"></span></span></td>
+    <td class="num">0m</td>
+    <td class="num">$1.4k</td>
+    <td class="num">$1.4k</td>
+    <td class="num">$1.4k</td>
+    <td class="num">100%</td>
+    <td class="num">$245</td>
+    <td class="num">–</td>
+    <td><span class="spark" aria-hidden="true"><span class="bar" style="height:100%" title="$1.4k"></span></span></td>
+  </tr>
+<tr>
+    <td><a class="sym" href="https://solscan.io/token/5Nfu9MUr1JZkcULfxj7C7EFUeDE9QJmF2FPwXwYWpump" target="_blank" rel="noopener">$AURA</a><span class="tname">AURACOIN</span></td>
+    <td><span class="badge st-thriving">THRIVING</span></td>
+    <td class="num"><strong>52</strong> <span class="scorebar"><span class="scorefill" style="width:52%"></span></span></td>
+    <td class="num">0m</td>
+    <td class="num">$2.1k</td>
+    <td class="num">$2.1k</td>
+    <td class="num">$2.1k</td>
+    <td class="num">100%</td>
+    <td class="num">$366</td>
+    <td class="num">–</td>
+    <td><span class="spark" aria-hidden="true"><span class="bar" style="height:100%" title="$2.1k"></span></span></td>
+  </tr>
+<tr>
+    <td><a class="sym" href="https://solscan.io/token/B4nTytL1d4B6JLtZ1zypWowjcRFH6hW97fd3YA2Ypump" target="_blank" rel="noopener">BBNC</a><span class="tname">Bodega Bird NYC</span></td>
+    <td><span class="badge st-thriving">THRIVING</span></td>
+    <td class="num"><strong>52</strong> <span class="scorebar"><span class="scorefill" style="width:52%"></span></span></td>
+    <td class="num">0m</td>
+    <td class="num">$939</td>
+    <td class="num">$939</td>
+    <td class="num">$939</td>
+    <td class="num">100%</td>
+    <td class="num">$106</td>
+    <td class="num">–</td>
+    <td><span class="spark" aria-hidden="true"><span class="bar" style="height:100%" title="$939"></span></span></td>
+  </tr>
+<tr>
+    <td><a class="sym" href="https://solscan.io/token/7m867ouZzbrtX5uKCj7GRBDK5XriTHUjGWWMdVNHpump" target="_blank" rel="noopener">DOOROC</a><span class="tname">Doomed Rocket</span></td>
+    <td><span class="badge st-thriving">THRIVING</span></td>
+    <td class="num"><strong>51</strong> <span class="scorebar"><span class="scorefill" style="width:51%"></span></span></td>
+    <td class="num">0m</td>
+    <td class="num">$817</td>
+    <td class="num">$817</td>
+    <td class="num">$817</td>
+    <td class="num">100%</td>
+    <td class="num">$43</td>
+    <td class="num">–</td>
+    <td><span class="spark" aria-hidden="true"><span class="bar" style="height:100%" title="$817"></span></span></td>
+  </tr>
+<tr>
+    <td><a class="sym" href="https://solscan.io/token/2vFEt59Cn2oGM4dQmmSCd77gXqJyFpmQTx9mG8NPpump" target="_blank" rel="noopener">BLIP</a><span class="tname">Blip</span></td>
+    <td><span class="badge st-thriving">THRIVING</span></td>
+    <td class="num"><strong>51</strong> <span class="scorebar"><span class="scorefill" style="width:51%"></span></span></td>
+    <td class="num">0m</td>
+    <td class="num">$1.5k</td>
+    <td class="num">$1.5k</td>
+    <td class="num">$1.5k</td>
+    <td class="num">100%</td>
+    <td class="num">$137</td>
+    <td class="num">–</td>
+    <td><span class="spark" aria-hidden="true"><span class="bar" style="height:100%" title="$1.5k"></span></span></td>
+  </tr>
+<tr>
+    <td><a class="sym" href="https://solscan.io/token/GVbUbrnQGawrMUoeWQMwpNXaGtnEdfCqX9N7hAiuNBQC" target="_blank" rel="noopener">SFM</a><span class="tname">Safemoon</span></td>
+    <td><span class="badge st-thriving">THRIVING</span></td>
+    <td class="num"><strong>51</strong> <span class="scorebar"><span class="scorefill" style="width:51%"></span></span></td>
+    <td class="num">0m</td>
+    <td class="num">$20.8k</td>
+    <td class="num">$20.8k</td>
+    <td class="num">$20.8k</td>
+    <td class="num">100%</td>
+    <td class="num">$985</td>
+    <td class="num">–</td>
+    <td><span class="spark" aria-hidden="true"><span class="bar" style="height:100%" title="$20.8k"></span></span></td>
+  </tr>
+<tr>
+    <td><a class="sym" href="https://solscan.io/token/GpHeWEDztRAKpcE6rpVSnPX4ZhYKajABaXHFeM8fpump" target="_blank" rel="noopener">att</a><span class="tname">attention</span></td>
+    <td><span class="badge st-thriving">THRIVING</span></td>
+    <td class="num"><strong>51</strong> <span class="scorebar"><span class="scorefill" style="width:51%"></span></span></td>
+    <td class="num">0m</td>
+    <td class="num">$2.2k</td>
+    <td class="num">$2.2k</td>
+    <td class="num">$2.2k</td>
+    <td class="num">100%</td>
+    <td class="num">$199</td>
+    <td class="num">–</td>
+    <td><span class="spark" aria-hidden="true"><span class="bar" style="height:100%" title="$2.2k"></span></span></td>
+  </tr>
+<tr>
+    <td><a class="sym" href="https://solscan.io/token/83tYs82ENDcZfckgeSrcU2HocwF8gZXffH7TAPxaZpQY" target="_blank" rel="noopener">TS</a><span class="tname">Test</span></td>
+    <td><span class="badge st-thriving">THRIVING</span></td>
+    <td class="num"><strong>50</strong> <span class="scorebar"><span class="scorefill" style="width:50%"></span></span></td>
+    <td class="num">0m</td>
+    <td class="num">$1.3k</td>
+    <td class="num">$1.3k</td>
+    <td class="num">$1.3k</td>
+    <td class="num">100%</td>
+    <td class="num">$5</td>
+    <td class="num">–</td>
+    <td><span class="spark" aria-hidden="true"><span class="bar" style="height:100%" title="$1.3k"></span></span></td>
+  </tr>
+<tr>
+    <td><a class="sym" href="https://solscan.io/token/3a3oCTGhQm6rzvTiyD3858zyVgaAQvJXG57oXkcP84t1" target="_blank" rel="noopener">Let's go!</a><span class="tname">Let's go!</span></td>
+    <td><span class="badge st-thriving">THRIVING</span></td>
+    <td class="num"><strong>50</strong> <span class="scorebar"><span class="scorefill" style="width:50%"></span></span></td>
+    <td class="num">0m</td>
+    <td class="num">$25.0k</td>
+    <td class="num">$25.0k</td>
+    <td class="num">$25.0k</td>
+    <td class="num">100%</td>
+    <td class="num">$528</td>
+    <td class="num">–</td>
+    <td><span class="spark" aria-hidden="true"><span class="bar" style="height:100%" title="$25.0k"></span></span></td>
+  </tr>
+<tr>
+    <td><a class="sym" href="https://solscan.io/token/CNEpFkbPAFjDPs75VTAfdXmRT5wVKjkeBTE7shj9z1AE" target="_blank" rel="noopener">PRB1</a><span class="tname">Probe One</span></td>
+    <td><span class="badge st-thriving">THRIVING</span></td>
+    <td class="num"><strong>50</strong> <span class="scorebar"><span class="scorefill" style="width:50%"></span></span></td>
+    <td class="num">0m</td>
+    <td class="num">$1.3k</td>
+    <td class="num">$1.3k</td>
+    <td class="num">$1.3k</td>
+    <td class="num">100%</td>
+    <td class="num">$30</td>
+    <td class="num">–</td>
+    <td><span class="spark" aria-hidden="true"><span class="bar" style="height:100%" title="$1.3k"></span></span></td>
+  </tr>
+<tr>
+    <td><a class="sym" href="https://solscan.io/token/28cHCNeYhiAKaN9Bz4gUJ4qgjZZMuoxnzJ7wmmBkpump" target="_blank" rel="noopener">BronxBull</a><span class="tname">Bronx To Senate</span></td>
+    <td><span class="badge st-thriving">THRIVING</span></td>
+    <td class="num"><strong>50</strong> <span class="scorebar"><span class="scorefill" style="width:50%"></span></span></td>
+    <td class="num">0m</td>
+    <td class="num">$1.3k</td>
+    <td class="num">$1.3k</td>
+    <td class="num">$1.3k</td>
+    <td class="num">100%</td>
+    <td class="num">$1</td>
+    <td class="num">–</td>
+    <td><span class="spark" aria-hidden="true"><span class="bar" style="height:100%" title="$1.3k"></span></span></td>
+  </tr>
+<tr>
+    <td><a class="sym" href="https://solscan.io/token/F7gSfEqMLFSHyeyawKPwdTsYq6vsmviKzteco6mjpump" target="_blank" rel="noopener">BACK</a><span class="tname">WE'RE SO BACK</span></td>
+    <td><span class="badge st-thriving">THRIVING</span></td>
+    <td class="num"><strong>50</strong> <span class="scorebar"><span class="scorefill" style="width:50%"></span></span></td>
+    <td class="num">0m</td>
+    <td class="num">$1.4k</td>
+    <td class="num">$1.4k</td>
+    <td class="num">$1.4k</td>
+    <td class="num">100%</td>
+    <td class="num">$12</td>
+    <td class="num">–</td>
+    <td><span class="spark" aria-hidden="true"><span class="bar" style="height:100%" title="$1.4k"></span></span></td>
+  </tr>
+<tr>
+    <td><a class="sym" href="https://solscan.io/token/8ozYjVMwyvssXC6f1Bh8VXgQD55ZZsKwxbUL196pump" target="_blank" rel="noopener">PTC</a><span class="tname">PUFF THE CANNABIS</span></td>
+    <td><span class="badge st-thriving">THRIVING</span></td>
+    <td class="num"><strong>50</strong> <span class="scorebar"><span class="scorefill" style="width:50%"></span></span></td>
+    <td class="num">0m</td>
+    <td class="num">$1.3k</td>
+    <td class="num">$1.3k</td>
+    <td class="num">$1.3k</td>
+    <td class="num">100%</td>
+    <td class="num">$2</td>
+    <td class="num">–</td>
+    <td><span class="spark" aria-hidden="true"><span class="bar" style="height:100%" title="$1.3k"></span></span></td>
+  </tr>
+<tr>
+    <td><a class="sym" href="https://solscan.io/token/79HEBzqwYSSnxD7BaDdiZpR1aDSW92FALo5McsDCK5bW" target="_blank" rel="noopener">CEDAR</a><span class="tname">Cedar Field</span></td>
+    <td><span class="badge st-thriving">THRIVING</span></td>
+    <td class="num"><strong>50</strong> <span class="scorebar"><span class="scorefill" style="width:50%"></span></span></td>
+    <td class="num">0m</td>
+    <td class="num">$1.3k</td>
+    <td class="num">$1.3k</td>
+    <td class="num">$1.3k</td>
+    <td class="num">100%</td>
+    <td class="num">$0</td>
+    <td class="num">–</td>
+    <td><span class="spark" aria-hidden="true"><span class="bar" style="height:100%" title="$1.3k"></span></span></td>
+  </tr>
+<tr>
+    <td><a class="sym" href="https://solscan.io/token/GUbbdHw94iu6UBZvMHKxa22ri4ys8JPj7pkJgD79pump" target="_blank" rel="noopener">BUY</a><span class="tname">buy to FUCK me</span></td>
+    <td><span class="badge st-thriving">THRIVING</span></td>
+    <td class="num"><strong>50</strong> <span class="scorebar"><span class="scorefill" style="width:50%"></span></span></td>
+    <td class="num">0m</td>
+    <td class="num">$1.4k</td>
+    <td class="num">$1.4k</td>
+    <td class="num">$1.4k</td>
+    <td class="num">100%</td>
+    <td class="num">$31</td>
+    <td class="num">–</td>
+    <td><span class="spark" aria-hidden="true"><span class="bar" style="height:100%" title="$1.4k"></span></span></td>
+  </tr></tbody></table>
+
+  <h2>⚰️ Graveyard</h2>
+  <table>
+    <thead><tr><th>Token</th><th class="num">Born</th><th class="num">Survived</th>
+    <th class="num">Peak liq.</th><th class="num">Final liq.</th><th class="num">Collapse</th>
+    <th class="num">Score</th><th>Liquidity history</th></tr></thead>
+    <tbody><tr>
+    <td><a class="sym" href="https://solscan.io/token/DVRvGFeNu4ymStnxicTRyZgoVUDu3xwyQcqALUbopump" target="_blank" rel="noopener">GINU</a><span class="tname">gamblerINu</span></td>
+    <td class="num">2026-12-08</td>
+    <td class="num">0m</td>
+    <td class="num">$38</td>
+    <td class="num">$38</td>
+    <td class="num down">-0%</td>
+    <td class="num"><strong>70</strong></td>
+    <td><span class="spark" aria-hidden="true"><span class="bar" style="height:100%" title="$38"></span></span></td>
+  </tr>
+<tr>
+    <td><a class="sym" href="https://solscan.io/token/AoGrbHnf9QjWyGk9HbJ7RGYzyZJLFX7oF8qPAzMXpump" target="_blank" rel="noopener">SWEEN</a><span class="tname">Sydney Sweeny</span></td>
+    <td class="num">2026-12-08</td>
+    <td class="num">0m</td>
+    <td class="num">$100</td>
+    <td class="num">$100</td>
+    <td class="num down">-0%</td>
+    <td class="num"><strong>70</strong></td>
+    <td><span class="spark" aria-hidden="true"><span class="bar" style="height:100%" title="$100"></span></span></td>
+  </tr>
+<tr>
+    <td><a class="sym" href="https://solscan.io/token/ChFmfa4Qp3dy545aUk1sdjhchsQ6nky5EScFn2Vnpump" target="_blank" rel="noopener">GINU</a><span class="tname">gamblerINu</span></td>
+    <td class="num">2026-12-08</td>
+    <td class="num">0m</td>
+    <td class="num">$69</td>
+    <td class="num">$69</td>
+    <td class="num down">-0%</td>
+    <td class="num"><strong>70</strong></td>
+    <td><span class="spark" aria-hidden="true"><span class="bar" style="height:100%" title="$69"></span></span></td>
+  </tr>
+<tr>
+    <td><a class="sym" href="https://solscan.io/token/E26NtNj3sFtbFYXx8k9KSYA9Y9xbsuvxpZMBrdU3pump" target="_blank" rel="noopener">Shibe</a><span class="tname">Shibecoin</span></td>
+    <td class="num">2026-12-08</td>
+    <td class="num">0m</td>
+    <td class="num">$0</td>
+    <td class="num">$0</td>
+    <td class="num down">-0%</td>
+    <td class="num"><strong>63</strong></td>
+    <td><span class="spark" aria-hidden="true"><span class="bar" style="height:6%" title="$0"></span></span></td>
+  </tr>
+<tr>
+    <td><a class="sym" href="https://solscan.io/token/A3EsUkw6ypVTheNuNLi3cQzUoQTmYsSqXqqrdWDxpump" target="_blank" rel="noopener">$GOAT</a><span class="tname">goat coin</span></td>
+    <td class="num">2026-12-08</td>
+    <td class="num">0m</td>
+    <td class="num">$245</td>
+    <td class="num">$245</td>
+    <td class="num down">-0%</td>
+    <td class="num"><strong>55</strong></td>
+    <td><span class="spark" aria-hidden="true"><span class="bar" style="height:100%" title="$245"></span></span></td>
+  </tr></tbody></table>
+
+  <footer>
+    <p><strong>How survival is scored (0–100):</strong> liquidity retention vs peak (40) +
+    longevity up to 4 days (20) + trading activity / turnover (20) + liquidity trend (20).
+    A token is <em>DEAD</em> when liquidity falls under $500 or retention drops below 5% after 24h+;
+    <em>DYING</em> under 35% retention; <em>STABLE</em> at 35–80%; <em>THRIVING</em> above 80% or still growing.</p>
+    <p>Data source: CoinGecko Onchain API (Solana new &amp; trending pools). Token names link to Solscan.
+    This report is generated locally from <code>data/snapshots.json</code>; run <code>npm run snapshot</code> to extend the timeline.</p>
+  </footer>
+</div>
+</body>
+</html>

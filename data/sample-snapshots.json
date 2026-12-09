@@ -1,0 +1,1438 @@
+{
+  "note": "Fabricated demo dataset for Long-Tail Lifeline (no real tokens). Ten fictional Solana long-tail tokens observed every 8h, 2026-12-03 → 2026-12-08. Regenerate with: node scripts/generate-sample.js",
+  "slices": [
+    {
+      "ts": "2026-12-03T09:00:00.000Z",
+      "tokens": [
+        {
+          "address": "CwR3iGBtaH2rTsxWszJ3VCpoLZCsqnRp7DfBnnqvftY",
+          "symbol": "MOONCAT",
+          "name": "MoonCat",
+          "poolAddress": "WVbuPjg3WpSp1M9KA3HfcTL1AZBFf9YMtnaZETeWPxE",
+          "createdAt": "2026-12-03T08:43:00.000Z",
+          "liquidityUsd": 43578,
+          "volume24hUsd": 48236,
+          "priceUsd": 0.00278432,
+          "txns24h": 844
+        },
+        {
+          "address": "xaSzjeTZ9hv8VoxtDuSBiKrU2Lx7h1Vt76ScBah41sL",
+          "symbol": "SSTK",
+          "name": "SteadyStack",
+          "poolAddress": "qTB6H29jGu81dRUuboKkpobvyfsKk31HtwrchMSaKTr",
+          "createdAt": "2026-12-03T08:43:00.000Z",
+          "liquidityUsd": 262588,
+          "volume24hUsd": 91375,
+          "priceUsd": 0.00230972,
+          "txns24h": 1436
+        },
+        {
+          "address": "d7q1BCZWTuDCSnkZhP6vnGhuGcPCr3p3ZN3DaGwyZkg",
+          "symbol": "WAGMI",
+          "name": "Wagmi Inu",
+          "poolAddress": "K2a3jU7qLNY5gEqSM5aaPbx43dssPXu8N3YCiQSK81V",
+          "createdAt": "2026-12-03T08:43:00.000Z",
+          "liquidityUsd": 120301,
+          "volume24hUsd": 161298,
+          "priceUsd": 0.00104584,
+          "txns24h": 1379
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-03T17:00:00.000Z",
+      "tokens": [
+        {
+          "address": "CwR3iGBtaH2rTsxWszJ3VCpoLZCsqnRp7DfBnnqvftY",
+          "symbol": "MOONCAT",
+          "name": "MoonCat",
+          "poolAddress": "WVbuPjg3WpSp1M9KA3HfcTL1AZBFf9YMtnaZETeWPxE",
+          "createdAt": "2026-12-03T08:43:00.000Z",
+          "liquidityUsd": 48976,
+          "volume24hUsd": 37717,
+          "priceUsd": 0.00302173,
+          "txns24h": 385
+        },
+        {
+          "address": "xaSzjeTZ9hv8VoxtDuSBiKrU2Lx7h1Vt76ScBah41sL",
+          "symbol": "SSTK",
+          "name": "SteadyStack",
+          "poolAddress": "qTB6H29jGu81dRUuboKkpobvyfsKk31HtwrchMSaKTr",
+          "createdAt": "2026-12-03T08:43:00.000Z",
+          "liquidityUsd": 276162,
+          "volume24hUsd": 103320,
+          "priceUsd": 0.00240382,
+          "txns24h": 2209
+        },
+        {
+          "address": "zzg9BK7NFnbtr2jQgimYEkHtoEJoN2kY5ixWKMw7U7G",
+          "symbol": "PUP",
+          "name": "SolPup",
+          "poolAddress": "JdgYV7oi3wcvPv9MnyBLRu9rxHxXfAMTdeG2NsqNDaH",
+          "createdAt": "2026-12-03T16:43:00.000Z",
+          "liquidityUsd": 84682,
+          "volume24hUsd": 53111,
+          "priceUsd": 0.00255587,
+          "txns24h": 606
+        },
+        {
+          "address": "d7q1BCZWTuDCSnkZhP6vnGhuGcPCr3p3ZN3DaGwyZkg",
+          "symbol": "WAGMI",
+          "name": "Wagmi Inu",
+          "poolAddress": "K2a3jU7qLNY5gEqSM5aaPbx43dssPXu8N3YCiQSK81V",
+          "createdAt": "2026-12-03T08:43:00.000Z",
+          "liquidityUsd": 152530,
+          "volume24hUsd": 141890,
+          "priceUsd": 0.00118515,
+          "txns24h": 1815
+        },
+        {
+          "address": "uMptLrieqUd2MkqCjtVhpX4syRfkmKtbSABbvsUn8pX",
+          "symbol": "FROGZ",
+          "name": "Frogz",
+          "poolAddress": "3jqkuEy6K8zxGmbT6zKfrPLS3cjLUx8ijPFiUFcBCt4",
+          "createdAt": "2026-12-03T16:43:00.000Z",
+          "liquidityUsd": 61326,
+          "volume24hUsd": 79263,
+          "priceUsd": 0.00270678,
+          "txns24h": 1040
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-04T01:00:00.000Z",
+      "tokens": [
+        {
+          "address": "CwR3iGBtaH2rTsxWszJ3VCpoLZCsqnRp7DfBnnqvftY",
+          "symbol": "MOONCAT",
+          "name": "MoonCat",
+          "poolAddress": "WVbuPjg3WpSp1M9KA3HfcTL1AZBFf9YMtnaZETeWPxE",
+          "createdAt": "2026-12-03T08:43:00.000Z",
+          "liquidityUsd": 52039,
+          "volume24hUsd": 36294,
+          "priceUsd": 0.00295601,
+          "txns24h": 321
+        },
+        {
+          "address": "xaSzjeTZ9hv8VoxtDuSBiKrU2Lx7h1Vt76ScBah41sL",
+          "symbol": "SSTK",
+          "name": "SteadyStack",
+          "poolAddress": "qTB6H29jGu81dRUuboKkpobvyfsKk31HtwrchMSaKTr",
+          "createdAt": "2026-12-03T08:43:00.000Z",
+          "liquidityUsd": 254246,
+          "volume24hUsd": 73558,
+          "priceUsd": 0.00213154,
+          "txns24h": 610
+        },
+        {
+          "address": "zzg9BK7NFnbtr2jQgimYEkHtoEJoN2kY5ixWKMw7U7G",
+          "symbol": "PUP",
+          "name": "SolPup",
+          "poolAddress": "JdgYV7oi3wcvPv9MnyBLRu9rxHxXfAMTdeG2NsqNDaH",
+          "createdAt": "2026-12-03T16:43:00.000Z",
+          "liquidityUsd": 81286,
+          "volume24hUsd": 56246,
+          "priceUsd": 0.00231882,
+          "txns24h": 676
+        },
+        {
+          "address": "d7q1BCZWTuDCSnkZhP6vnGhuGcPCr3p3ZN3DaGwyZkg",
+          "symbol": "WAGMI",
+          "name": "Wagmi Inu",
+          "poolAddress": "K2a3jU7qLNY5gEqSM5aaPbx43dssPXu8N3YCiQSK81V",
+          "createdAt": "2026-12-03T08:43:00.000Z",
+          "liquidityUsd": 74431,
+          "volume24hUsd": 72633,
+          "priceUsd": 0.00079365,
+          "txns24h": 1502
+        },
+        {
+          "address": "zYG6oyjFKjyVQH516xhszYFof5nqMtUrEh3PHDb3WUg",
+          "symbol": "BLEED",
+          "name": "BleedFi",
+          "poolAddress": "ykD37Xe3DqczubkixnknZarn5fDHmVPJsdNur8LQuZG",
+          "createdAt": "2026-12-04T00:43:00.000Z",
+          "liquidityUsd": 135463,
+          "volume24hUsd": 73866,
+          "priceUsd": 0.00148759,
+          "txns24h": 879
+        },
+        {
+          "address": "uMptLrieqUd2MkqCjtVhpX4syRfkmKtbSABbvsUn8pX",
+          "symbol": "FROGZ",
+          "name": "Frogz",
+          "poolAddress": "3jqkuEy6K8zxGmbT6zKfrPLS3cjLUx8ijPFiUFcBCt4",
+          "createdAt": "2026-12-03T16:43:00.000Z",
+          "liquidityUsd": 96132,
+          "volume24hUsd": 146507,
+          "priceUsd": 0.00367457,
+          "txns24h": 1183
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-04T09:00:00.000Z",
+      "tokens": [
+        {
+          "address": "CwR3iGBtaH2rTsxWszJ3VCpoLZCsqnRp7DfBnnqvftY",
+          "symbol": "MOONCAT",
+          "name": "MoonCat",
+          "poolAddress": "WVbuPjg3WpSp1M9KA3HfcTL1AZBFf9YMtnaZETeWPxE",
+          "createdAt": "2026-12-03T08:43:00.000Z",
+          "liquidityUsd": 61266,
+          "volume24hUsd": 49170,
+          "priceUsd": 0.00331984,
+          "txns24h": 494
+        },
+        {
+          "address": "xaSzjeTZ9hv8VoxtDuSBiKrU2Lx7h1Vt76ScBah41sL",
+          "symbol": "SSTK",
+          "name": "SteadyStack",
+          "poolAddress": "qTB6H29jGu81dRUuboKkpobvyfsKk31HtwrchMSaKTr",
+          "createdAt": "2026-12-03T08:43:00.000Z",
+          "liquidityUsd": 243430,
+          "volume24hUsd": 73001,
+          "priceUsd": 0.0022125,
+          "txns24h": 926
+        },
+        {
+          "address": "zzg9BK7NFnbtr2jQgimYEkHtoEJoN2kY5ixWKMw7U7G",
+          "symbol": "PUP",
+          "name": "SolPup",
+          "poolAddress": "JdgYV7oi3wcvPv9MnyBLRu9rxHxXfAMTdeG2NsqNDaH",
+          "createdAt": "2026-12-03T16:43:00.000Z",
+          "liquidityUsd": 80685,
+          "volume24hUsd": 37119,
+          "priceUsd": 0.0021759,
+          "txns24h": 398
+        },
+        {
+          "address": "d7q1BCZWTuDCSnkZhP6vnGhuGcPCr3p3ZN3DaGwyZkg",
+          "symbol": "WAGMI",
+          "name": "Wagmi Inu",
+          "poolAddress": "K2a3jU7qLNY5gEqSM5aaPbx43dssPXu8N3YCiQSK81V",
+          "createdAt": "2026-12-03T08:43:00.000Z",
+          "liquidityUsd": 99124,
+          "volume24hUsd": 94653,
+          "priceUsd": 0.0009862,
+          "txns24h": 854
+        },
+        {
+          "address": "zYG6oyjFKjyVQH516xhszYFof5nqMtUrEh3PHDb3WUg",
+          "symbol": "BLEED",
+          "name": "BleedFi",
+          "poolAddress": "ykD37Xe3DqczubkixnknZarn5fDHmVPJsdNur8LQuZG",
+          "createdAt": "2026-12-04T00:43:00.000Z",
+          "liquidityUsd": 126129,
+          "volume24hUsd": 50437,
+          "priceUsd": 0.00152771,
+          "txns24h": 456
+        },
+        {
+          "address": "uMptLrieqUd2MkqCjtVhpX4syRfkmKtbSABbvsUn8pX",
+          "symbol": "FROGZ",
+          "name": "Frogz",
+          "poolAddress": "3jqkuEy6K8zxGmbT6zKfrPLS3cjLUx8ijPFiUFcBCt4",
+          "createdAt": "2026-12-03T16:43:00.000Z",
+          "liquidityUsd": 142704,
+          "volume24hUsd": 240667,
+          "priceUsd": 0.00489238,
+          "txns24h": 3122
+        },
+        {
+          "address": "JSWQi9HKRmYr5yMdvgZQzHFzqpFoP4rtnwz5BdLgm59",
+          "symbol": "GHOST",
+          "name": "GhostChain",
+          "poolAddress": "GhxaasKKceom1sU95AurBxNeXNPssNGTrQgApfajT5X",
+          "createdAt": "2026-12-04T08:43:00.000Z",
+          "liquidityUsd": 54790,
+          "volume24hUsd": 22017,
+          "priceUsd": 0.0030712,
+          "txns24h": 196
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-04T17:00:00.000Z",
+      "tokens": [
+        {
+          "address": "CwR3iGBtaH2rTsxWszJ3VCpoLZCsqnRp7DfBnnqvftY",
+          "symbol": "MOONCAT",
+          "name": "MoonCat",
+          "poolAddress": "WVbuPjg3WpSp1M9KA3HfcTL1AZBFf9YMtnaZETeWPxE",
+          "createdAt": "2026-12-03T08:43:00.000Z",
+          "liquidityUsd": 70601,
+          "volume24hUsd": 71343,
+          "priceUsd": 0.00355916,
+          "txns24h": 1035
+        },
+        {
+          "address": "xaSzjeTZ9hv8VoxtDuSBiKrU2Lx7h1Vt76ScBah41sL",
+          "symbol": "SSTK",
+          "name": "SteadyStack",
+          "poolAddress": "qTB6H29jGu81dRUuboKkpobvyfsKk31HtwrchMSaKTr",
+          "createdAt": "2026-12-03T08:43:00.000Z",
+          "liquidityUsd": 243512,
+          "volume24hUsd": 97616,
+          "priceUsd": 0.00220275,
+          "txns24h": 1288
+        },
+        {
+          "address": "zzg9BK7NFnbtr2jQgimYEkHtoEJoN2kY5ixWKMw7U7G",
+          "symbol": "PUP",
+          "name": "SolPup",
+          "poolAddress": "JdgYV7oi3wcvPv9MnyBLRu9rxHxXfAMTdeG2NsqNDaH",
+          "createdAt": "2026-12-03T16:43:00.000Z",
+          "liquidityUsd": 76279,
+          "volume24hUsd": 43141,
+          "priceUsd": 0.00218603,
+          "txns24h": 395
+        },
+        {
+          "address": "d7q1BCZWTuDCSnkZhP6vnGhuGcPCr3p3ZN3DaGwyZkg",
+          "symbol": "WAGMI",
+          "name": "Wagmi Inu",
+          "poolAddress": "K2a3jU7qLNY5gEqSM5aaPbx43dssPXu8N3YCiQSK81V",
+          "createdAt": "2026-12-03T08:43:00.000Z",
+          "liquidityUsd": 117977,
+          "volume24hUsd": 121485,
+          "priceUsd": 0.00103052,
+          "txns24h": 2262
+        },
+        {
+          "address": "zYG6oyjFKjyVQH516xhszYFof5nqMtUrEh3PHDb3WUg",
+          "symbol": "BLEED",
+          "name": "BleedFi",
+          "poolAddress": "ykD37Xe3DqczubkixnknZarn5fDHmVPJsdNur8LQuZG",
+          "createdAt": "2026-12-04T00:43:00.000Z",
+          "liquidityUsd": 110602,
+          "volume24hUsd": 67311,
+          "priceUsd": 0.00141596,
+          "txns24h": 1345
+        },
+        {
+          "address": "uMptLrieqUd2MkqCjtVhpX4syRfkmKtbSABbvsUn8pX",
+          "symbol": "FROGZ",
+          "name": "Frogz",
+          "poolAddress": "3jqkuEy6K8zxGmbT6zKfrPLS3cjLUx8ijPFiUFcBCt4",
+          "createdAt": "2026-12-03T16:43:00.000Z",
+          "liquidityUsd": 219503,
+          "volume24hUsd": 367856,
+          "priceUsd": 0.00594634,
+          "txns24h": 4635
+        },
+        {
+          "address": "JSWQi9HKRmYr5yMdvgZQzHFzqpFoP4rtnwz5BdLgm59",
+          "symbol": "GHOST",
+          "name": "GhostChain",
+          "poolAddress": "GhxaasKKceom1sU95AurBxNeXNPssNGTrQgApfajT5X",
+          "createdAt": "2026-12-04T08:43:00.000Z",
+          "liquidityUsd": 40185,
+          "volume24hUsd": 15464,
+          "priceUsd": 0.00270251,
+          "txns24h": 140
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-05T01:00:00.000Z",
+      "tokens": [
+        {
+          "address": "CwR3iGBtaH2rTsxWszJ3VCpoLZCsqnRp7DfBnnqvftY",
+          "symbol": "MOONCAT",
+          "name": "MoonCat",
+          "poolAddress": "WVbuPjg3WpSp1M9KA3HfcTL1AZBFf9YMtnaZETeWPxE",
+          "createdAt": "2026-12-03T08:43:00.000Z",
+          "liquidityUsd": 78295,
+          "volume24hUsd": 78173,
+          "priceUsd": 0.00356472,
+          "txns24h": 946
+        },
+        {
+          "address": "xaSzjeTZ9hv8VoxtDuSBiKrU2Lx7h1Vt76ScBah41sL",
+          "symbol": "SSTK",
+          "name": "SteadyStack",
+          "poolAddress": "qTB6H29jGu81dRUuboKkpobvyfsKk31HtwrchMSaKTr",
+          "createdAt": "2026-12-03T08:43:00.000Z",
+          "liquidityUsd": 263523,
+          "volume24hUsd": 85103,
+          "priceUsd": 0.0024856,
+          "txns24h": 1082
+        },
+        {
+          "address": "zzg9BK7NFnbtr2jQgimYEkHtoEJoN2kY5ixWKMw7U7G",
+          "symbol": "PUP",
+          "name": "SolPup",
+          "poolAddress": "JdgYV7oi3wcvPv9MnyBLRu9rxHxXfAMTdeG2NsqNDaH",
+          "createdAt": "2026-12-03T16:43:00.000Z",
+          "liquidityUsd": 69315,
+          "volume24hUsd": 35915,
+          "priceUsd": 0.00195192,
+          "txns24h": 373
+        },
+        {
+          "address": "d7q1BCZWTuDCSnkZhP6vnGhuGcPCr3p3ZN3DaGwyZkg",
+          "symbol": "WAGMI",
+          "name": "Wagmi Inu",
+          "poolAddress": "K2a3jU7qLNY5gEqSM5aaPbx43dssPXu8N3YCiQSK81V",
+          "createdAt": "2026-12-03T08:43:00.000Z",
+          "liquidityUsd": 59472,
+          "volume24hUsd": 67602,
+          "priceUsd": 0.00066071,
+          "txns24h": 1032
+        },
+        {
+          "address": "zYG6oyjFKjyVQH516xhszYFof5nqMtUrEh3PHDb3WUg",
+          "symbol": "BLEED",
+          "name": "BleedFi",
+          "poolAddress": "ykD37Xe3DqczubkixnknZarn5fDHmVPJsdNur8LQuZG",
+          "createdAt": "2026-12-04T00:43:00.000Z",
+          "liquidityUsd": 96371,
+          "volume24hUsd": 53894,
+          "priceUsd": 0.00125338,
+          "txns24h": 490
+        },
+        {
+          "address": "uMptLrieqUd2MkqCjtVhpX4syRfkmKtbSABbvsUn8pX",
+          "symbol": "FROGZ",
+          "name": "Frogz",
+          "poolAddress": "3jqkuEy6K8zxGmbT6zKfrPLS3cjLUx8ijPFiUFcBCt4",
+          "createdAt": "2026-12-03T16:43:00.000Z",
+          "liquidityUsd": 353396,
+          "volume24hUsd": 501110,
+          "priceUsd": 0.00807874,
+          "txns24h": 7527
+        },
+        {
+          "address": "vuWhQTfvnAELsh4Fkr4MJr6nUVymZNj1Fst5wo44Uem",
+          "symbol": "RUG",
+          "name": "RugRat",
+          "poolAddress": "E8xF4JWJ9VCsvHQQL6REUwbCcEwxWSGCxXGhKDQgx8B",
+          "createdAt": "2026-12-05T00:43:00.000Z",
+          "liquidityUsd": 197175,
+          "volume24hUsd": 501851,
+          "priceUsd": 0.00279504,
+          "txns24h": 5116
+        },
+        {
+          "address": "JSWQi9HKRmYr5yMdvgZQzHFzqpFoP4rtnwz5BdLgm59",
+          "symbol": "GHOST",
+          "name": "GhostChain",
+          "poolAddress": "GhxaasKKceom1sU95AurBxNeXNPssNGTrQgApfajT5X",
+          "createdAt": "2026-12-04T08:43:00.000Z",
+          "liquidityUsd": 29847,
+          "volume24hUsd": 9267,
+          "priceUsd": 0.00227656,
+          "txns24h": 94
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-05T09:00:00.000Z",
+      "tokens": [
+        {
+          "address": "CwR3iGBtaH2rTsxWszJ3VCpoLZCsqnRp7DfBnnqvftY",
+          "symbol": "MOONCAT",
+          "name": "MoonCat",
+          "poolAddress": "WVbuPjg3WpSp1M9KA3HfcTL1AZBFf9YMtnaZETeWPxE",
+          "createdAt": "2026-12-03T08:43:00.000Z",
+          "liquidityUsd": 91475,
+          "volume24hUsd": 83943,
+          "priceUsd": 0.00370257,
+          "txns24h": 1752
+        },
+        {
+          "address": "xaSzjeTZ9hv8VoxtDuSBiKrU2Lx7h1Vt76ScBah41sL",
+          "symbol": "SSTK",
+          "name": "SteadyStack",
+          "poolAddress": "qTB6H29jGu81dRUuboKkpobvyfsKk31HtwrchMSaKTr",
+          "createdAt": "2026-12-03T08:43:00.000Z",
+          "liquidityUsd": 264443,
+          "volume24hUsd": 110734,
+          "priceUsd": 0.00247152,
+          "txns24h": 962
+        },
+        {
+          "address": "zzg9BK7NFnbtr2jQgimYEkHtoEJoN2kY5ixWKMw7U7G",
+          "symbol": "PUP",
+          "name": "SolPup",
+          "poolAddress": "JdgYV7oi3wcvPv9MnyBLRu9rxHxXfAMTdeG2NsqNDaH",
+          "createdAt": "2026-12-03T16:43:00.000Z",
+          "liquidityUsd": 66251,
+          "volume24hUsd": 47104,
+          "priceUsd": 0.00185225,
+          "txns24h": 532
+        },
+        {
+          "address": "d7q1BCZWTuDCSnkZhP6vnGhuGcPCr3p3ZN3DaGwyZkg",
+          "symbol": "WAGMI",
+          "name": "Wagmi Inu",
+          "poolAddress": "K2a3jU7qLNY5gEqSM5aaPbx43dssPXu8N3YCiQSK81V",
+          "createdAt": "2026-12-03T08:43:00.000Z",
+          "liquidityUsd": 76482,
+          "volume24hUsd": 73253,
+          "priceUsd": 0.00081954,
+          "txns24h": 1496
+        },
+        {
+          "address": "zYG6oyjFKjyVQH516xhszYFof5nqMtUrEh3PHDb3WUg",
+          "symbol": "BLEED",
+          "name": "BleedFi",
+          "poolAddress": "ykD37Xe3DqczubkixnknZarn5fDHmVPJsdNur8LQuZG",
+          "createdAt": "2026-12-04T00:43:00.000Z",
+          "liquidityUsd": 78663,
+          "volume24hUsd": 34973,
+          "priceUsd": 0.0011342,
+          "txns24h": 315
+        },
+        {
+          "address": "uMptLrieqUd2MkqCjtVhpX4syRfkmKtbSABbvsUn8pX",
+          "symbol": "FROGZ",
+          "name": "Frogz",
+          "poolAddress": "3jqkuEy6K8zxGmbT6zKfrPLS3cjLUx8ijPFiUFcBCt4",
+          "createdAt": "2026-12-03T16:43:00.000Z",
+          "liquidityUsd": 510621,
+          "volume24hUsd": 777960,
+          "priceUsd": 0.00933734,
+          "txns24h": 7378
+        },
+        {
+          "address": "vuWhQTfvnAELsh4Fkr4MJr6nUVymZNj1Fst5wo44Uem",
+          "symbol": "RUG",
+          "name": "RugRat",
+          "poolAddress": "E8xF4JWJ9VCsvHQQL6REUwbCcEwxWSGCxXGhKDQgx8B",
+          "createdAt": "2026-12-05T00:43:00.000Z",
+          "liquidityUsd": 97141,
+          "volume24hUsd": 190663,
+          "priceUsd": 0.00179259,
+          "txns24h": 1568
+        },
+        {
+          "address": "JSWQi9HKRmYr5yMdvgZQzHFzqpFoP4rtnwz5BdLgm59",
+          "symbol": "GHOST",
+          "name": "GhostChain",
+          "poolAddress": "GhxaasKKceom1sU95AurBxNeXNPssNGTrQgApfajT5X",
+          "createdAt": "2026-12-04T08:43:00.000Z",
+          "liquidityUsd": 20541,
+          "volume24hUsd": 4838,
+          "priceUsd": 0.00176936,
+          "txns24h": 56
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-05T17:00:00.000Z",
+      "tokens": [
+        {
+          "address": "CwR3iGBtaH2rTsxWszJ3VCpoLZCsqnRp7DfBnnqvftY",
+          "symbol": "MOONCAT",
+          "name": "MoonCat",
+          "poolAddress": "WVbuPjg3WpSp1M9KA3HfcTL1AZBFf9YMtnaZETeWPxE",
+          "createdAt": "2026-12-03T08:43:00.000Z",
+          "liquidityUsd": 98156,
+          "volume24hUsd": 78040,
+          "priceUsd": 0.00359021,
+          "txns24h": 1118
+        },
+        {
+          "address": "xaSzjeTZ9hv8VoxtDuSBiKrU2Lx7h1Vt76ScBah41sL",
+          "symbol": "SSTK",
+          "name": "SteadyStack",
+          "poolAddress": "qTB6H29jGu81dRUuboKkpobvyfsKk31HtwrchMSaKTr",
+          "createdAt": "2026-12-03T08:43:00.000Z",
+          "liquidityUsd": 255324,
+          "volume24hUsd": 89020,
+          "priceUsd": 0.00224452,
+          "txns24h": 1542
+        },
+        {
+          "address": "zzg9BK7NFnbtr2jQgimYEkHtoEJoN2kY5ixWKMw7U7G",
+          "symbol": "PUP",
+          "name": "SolPup",
+          "poolAddress": "JdgYV7oi3wcvPv9MnyBLRu9rxHxXfAMTdeG2NsqNDaH",
+          "createdAt": "2026-12-03T16:43:00.000Z",
+          "liquidityUsd": 62689,
+          "volume24hUsd": 32062,
+          "priceUsd": 0.00192779,
+          "txns24h": 530
+        },
+        {
+          "address": "d7q1BCZWTuDCSnkZhP6vnGhuGcPCr3p3ZN3DaGwyZkg",
+          "symbol": "WAGMI",
+          "name": "Wagmi Inu",
+          "poolAddress": "K2a3jU7qLNY5gEqSM5aaPbx43dssPXu8N3YCiQSK81V",
+          "createdAt": "2026-12-03T08:43:00.000Z",
+          "liquidityUsd": 89045,
+          "volume24hUsd": 106503,
+          "priceUsd": 0.00082928,
+          "txns24h": 934
+        },
+        {
+          "address": "zYG6oyjFKjyVQH516xhszYFof5nqMtUrEh3PHDb3WUg",
+          "symbol": "BLEED",
+          "name": "BleedFi",
+          "poolAddress": "ykD37Xe3DqczubkixnknZarn5fDHmVPJsdNur8LQuZG",
+          "createdAt": "2026-12-04T00:43:00.000Z",
+          "liquidityUsd": 67788,
+          "volume24hUsd": 28789,
+          "priceUsd": 0.00104951,
+          "txns24h": 396
+        },
+        {
+          "address": "uMptLrieqUd2MkqCjtVhpX4syRfkmKtbSABbvsUn8pX",
+          "symbol": "FROGZ",
+          "name": "Frogz",
+          "poolAddress": "3jqkuEy6K8zxGmbT6zKfrPLS3cjLUx8ijPFiUFcBCt4",
+          "createdAt": "2026-12-03T16:43:00.000Z",
+          "liquidityUsd": 288937,
+          "volume24hUsd": 408836,
+          "priceUsd": 0.0066409,
+          "txns24h": 5068
+        },
+        {
+          "address": "vuWhQTfvnAELsh4Fkr4MJr6nUVymZNj1Fst5wo44Uem",
+          "symbol": "RUG",
+          "name": "RugRat",
+          "poolAddress": "E8xF4JWJ9VCsvHQQL6REUwbCcEwxWSGCxXGhKDQgx8B",
+          "createdAt": "2026-12-05T00:43:00.000Z",
+          "liquidityUsd": 252,
+          "volume24hUsd": 313,
+          "priceUsd": 0.00004662,
+          "txns24h": 4
+        },
+        {
+          "address": "JSWQi9HKRmYr5yMdvgZQzHFzqpFoP4rtnwz5BdLgm59",
+          "symbol": "GHOST",
+          "name": "GhostChain",
+          "poolAddress": "GhxaasKKceom1sU95AurBxNeXNPssNGTrQgApfajT5X",
+          "createdAt": "2026-12-04T08:43:00.000Z",
+          "liquidityUsd": 15222,
+          "volume24hUsd": 2320,
+          "priceUsd": 0.001589,
+          "txns24h": 28
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-06T01:00:00.000Z",
+      "tokens": [
+        {
+          "address": "CwR3iGBtaH2rTsxWszJ3VCpoLZCsqnRp7DfBnnqvftY",
+          "symbol": "MOONCAT",
+          "name": "MoonCat",
+          "poolAddress": "WVbuPjg3WpSp1M9KA3HfcTL1AZBFf9YMtnaZETeWPxE",
+          "createdAt": "2026-12-03T08:43:00.000Z",
+          "liquidityUsd": 114353,
+          "volume24hUsd": 109962,
+          "priceUsd": 0.0042191,
+          "txns24h": 2264
+        },
+        {
+          "address": "xaSzjeTZ9hv8VoxtDuSBiKrU2Lx7h1Vt76ScBah41sL",
+          "symbol": "SSTK",
+          "name": "SteadyStack",
+          "poolAddress": "qTB6H29jGu81dRUuboKkpobvyfsKk31HtwrchMSaKTr",
+          "createdAt": "2026-12-03T08:43:00.000Z",
+          "liquidityUsd": 228524,
+          "volume24hUsd": 85011,
+          "priceUsd": 0.00221541,
+          "txns24h": 718
+        },
+        {
+          "address": "zzg9BK7NFnbtr2jQgimYEkHtoEJoN2kY5ixWKMw7U7G",
+          "symbol": "PUP",
+          "name": "SolPup",
+          "poolAddress": "JdgYV7oi3wcvPv9MnyBLRu9rxHxXfAMTdeG2NsqNDaH",
+          "createdAt": "2026-12-03T16:43:00.000Z",
+          "liquidityUsd": 61432,
+          "volume24hUsd": 41185,
+          "priceUsd": 0.00177479,
+          "txns24h": 520
+        },
+        {
+          "address": "d7q1BCZWTuDCSnkZhP6vnGhuGcPCr3p3ZN3DaGwyZkg",
+          "symbol": "WAGMI",
+          "name": "Wagmi Inu",
+          "poolAddress": "K2a3jU7qLNY5gEqSM5aaPbx43dssPXu8N3YCiQSK81V",
+          "createdAt": "2026-12-03T08:43:00.000Z",
+          "liquidityUsd": 47097,
+          "volume24hUsd": 59636,
+          "priceUsd": 0.0005232,
+          "txns24h": 611
+        },
+        {
+          "address": "zYG6oyjFKjyVQH516xhszYFof5nqMtUrEh3PHDb3WUg",
+          "symbol": "BLEED",
+          "name": "BleedFi",
+          "poolAddress": "ykD37Xe3DqczubkixnknZarn5fDHmVPJsdNur8LQuZG",
+          "createdAt": "2026-12-04T00:43:00.000Z",
+          "liquidityUsd": 62348,
+          "volume24hUsd": 28143,
+          "priceUsd": 0.00100555,
+          "txns24h": 494
+        },
+        {
+          "address": "uMptLrieqUd2MkqCjtVhpX4syRfkmKtbSABbvsUn8pX",
+          "symbol": "FROGZ",
+          "name": "Frogz",
+          "poolAddress": "3jqkuEy6K8zxGmbT6zKfrPLS3cjLUx8ijPFiUFcBCt4",
+          "createdAt": "2026-12-03T16:43:00.000Z",
+          "liquidityUsd": 164367,
+          "volume24hUsd": 319495,
+          "priceUsd": 0.00449425,
+          "txns24h": 3735
+        },
+        {
+          "address": "vuWhQTfvnAELsh4Fkr4MJr6nUVymZNj1Fst5wo44Uem",
+          "symbol": "RUG",
+          "name": "RugRat",
+          "poolAddress": "E8xF4JWJ9VCsvHQQL6REUwbCcEwxWSGCxXGhKDQgx8B",
+          "createdAt": "2026-12-05T00:43:00.000Z",
+          "liquidityUsd": 259,
+          "volume24hUsd": 362,
+          "priceUsd": 0.00004648,
+          "txns24h": 5
+        },
+        {
+          "address": "JSWQi9HKRmYr5yMdvgZQzHFzqpFoP4rtnwz5BdLgm59",
+          "symbol": "GHOST",
+          "name": "GhostChain",
+          "poolAddress": "GhxaasKKceom1sU95AurBxNeXNPssNGTrQgApfajT5X",
+          "createdAt": "2026-12-04T08:43:00.000Z",
+          "liquidityUsd": 10949,
+          "volume24hUsd": 1379,
+          "priceUsd": 0.00124474,
+          "txns24h": 14
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-06T09:00:00.000Z",
+      "tokens": [
+        {
+          "address": "CwR3iGBtaH2rTsxWszJ3VCpoLZCsqnRp7DfBnnqvftY",
+          "symbol": "MOONCAT",
+          "name": "MoonCat",
+          "poolAddress": "WVbuPjg3WpSp1M9KA3HfcTL1AZBFf9YMtnaZETeWPxE",
+          "createdAt": "2026-12-03T08:43:00.000Z",
+          "liquidityUsd": 128244,
+          "volume24hUsd": 140495,
+          "priceUsd": 0.00472956,
+          "txns24h": 2572
+        },
+        {
+          "address": "xaSzjeTZ9hv8VoxtDuSBiKrU2Lx7h1Vt76ScBah41sL",
+          "symbol": "SSTK",
+          "name": "SteadyStack",
+          "poolAddress": "qTB6H29jGu81dRUuboKkpobvyfsKk31HtwrchMSaKTr",
+          "createdAt": "2026-12-03T08:43:00.000Z",
+          "liquidityUsd": 243181,
+          "volume24hUsd": 85708,
+          "priceUsd": 0.00235587,
+          "txns24h": 1008
+        },
+        {
+          "address": "zzg9BK7NFnbtr2jQgimYEkHtoEJoN2kY5ixWKMw7U7G",
+          "symbol": "PUP",
+          "name": "SolPup",
+          "poolAddress": "JdgYV7oi3wcvPv9MnyBLRu9rxHxXfAMTdeG2NsqNDaH",
+          "createdAt": "2026-12-03T16:43:00.000Z",
+          "liquidityUsd": 56459,
+          "volume24hUsd": 37258,
+          "priceUsd": 0.00170706,
+          "txns24h": 559
+        },
+        {
+          "address": "d7q1BCZWTuDCSnkZhP6vnGhuGcPCr3p3ZN3DaGwyZkg",
+          "symbol": "WAGMI",
+          "name": "Wagmi Inu",
+          "poolAddress": "K2a3jU7qLNY5gEqSM5aaPbx43dssPXu8N3YCiQSK81V",
+          "createdAt": "2026-12-03T08:43:00.000Z",
+          "liquidityUsd": 66677,
+          "volume24hUsd": 55778,
+          "priceUsd": 0.00063996,
+          "txns24h": 621
+        },
+        {
+          "address": "zYG6oyjFKjyVQH516xhszYFof5nqMtUrEh3PHDb3WUg",
+          "symbol": "BLEED",
+          "name": "BleedFi",
+          "poolAddress": "ykD37Xe3DqczubkixnknZarn5fDHmVPJsdNur8LQuZG",
+          "createdAt": "2026-12-04T00:43:00.000Z",
+          "liquidityUsd": 54427,
+          "volume24hUsd": 23357,
+          "priceUsd": 0.00093553,
+          "txns24h": 278
+        },
+        {
+          "address": "uMptLrieqUd2MkqCjtVhpX4syRfkmKtbSABbvsUn8pX",
+          "symbol": "FROGZ",
+          "name": "Frogz",
+          "poolAddress": "3jqkuEy6K8zxGmbT6zKfrPLS3cjLUx8ijPFiUFcBCt4",
+          "createdAt": "2026-12-03T16:43:00.000Z",
+          "liquidityUsd": 87709,
+          "volume24hUsd": 123785,
+          "priceUsd": 0.00285389,
+          "txns24h": 1039
+        },
+        {
+          "address": "vuWhQTfvnAELsh4Fkr4MJr6nUVymZNj1Fst5wo44Uem",
+          "symbol": "RUG",
+          "name": "RugRat",
+          "poolAddress": "E8xF4JWJ9VCsvHQQL6REUwbCcEwxWSGCxXGhKDQgx8B",
+          "createdAt": "2026-12-05T00:43:00.000Z",
+          "liquidityUsd": 253,
+          "volume24hUsd": 204,
+          "priceUsd": 0.00004333,
+          "txns24h": 4
+        },
+        {
+          "address": "JSWQi9HKRmYr5yMdvgZQzHFzqpFoP4rtnwz5BdLgm59",
+          "symbol": "GHOST",
+          "name": "GhostChain",
+          "poolAddress": "GhxaasKKceom1sU95AurBxNeXNPssNGTrQgApfajT5X",
+          "createdAt": "2026-12-04T08:43:00.000Z",
+          "liquidityUsd": 7565,
+          "volume24hUsd": 687,
+          "priceUsd": 0.00093107,
+          "txns24h": 9
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-06T17:00:00.000Z",
+      "tokens": [
+        {
+          "address": "CwR3iGBtaH2rTsxWszJ3VCpoLZCsqnRp7DfBnnqvftY",
+          "symbol": "MOONCAT",
+          "name": "MoonCat",
+          "poolAddress": "WVbuPjg3WpSp1M9KA3HfcTL1AZBFf9YMtnaZETeWPxE",
+          "createdAt": "2026-12-03T08:43:00.000Z",
+          "liquidityUsd": 146388,
+          "volume24hUsd": 108705,
+          "priceUsd": 0.00518236,
+          "txns24h": 1035
+        },
+        {
+          "address": "xaSzjeTZ9hv8VoxtDuSBiKrU2Lx7h1Vt76ScBah41sL",
+          "symbol": "SSTK",
+          "name": "SteadyStack",
+          "poolAddress": "qTB6H29jGu81dRUuboKkpobvyfsKk31HtwrchMSaKTr",
+          "createdAt": "2026-12-03T08:43:00.000Z",
+          "liquidityUsd": 250221,
+          "volume24hUsd": 108200,
+          "priceUsd": 0.00242347,
+          "txns24h": 1746
+        },
+        {
+          "address": "zzg9BK7NFnbtr2jQgimYEkHtoEJoN2kY5ixWKMw7U7G",
+          "symbol": "PUP",
+          "name": "SolPup",
+          "poolAddress": "JdgYV7oi3wcvPv9MnyBLRu9rxHxXfAMTdeG2NsqNDaH",
+          "createdAt": "2026-12-03T16:43:00.000Z",
+          "liquidityUsd": 54968,
+          "volume24hUsd": 28530,
+          "priceUsd": 0.00174252,
+          "txns24h": 362
+        },
+        {
+          "address": "d7q1BCZWTuDCSnkZhP6vnGhuGcPCr3p3ZN3DaGwyZkg",
+          "symbol": "WAGMI",
+          "name": "Wagmi Inu",
+          "poolAddress": "K2a3jU7qLNY5gEqSM5aaPbx43dssPXu8N3YCiQSK81V",
+          "createdAt": "2026-12-03T08:43:00.000Z",
+          "liquidityUsd": 74420,
+          "volume24hUsd": 86075,
+          "priceUsd": 0.00067177,
+          "txns24h": 875
+        },
+        {
+          "address": "zYG6oyjFKjyVQH516xhszYFof5nqMtUrEh3PHDb3WUg",
+          "symbol": "BLEED",
+          "name": "BleedFi",
+          "poolAddress": "ykD37Xe3DqczubkixnknZarn5fDHmVPJsdNur8LQuZG",
+          "createdAt": "2026-12-04T00:43:00.000Z",
+          "liquidityUsd": 47785,
+          "volume24hUsd": 19388,
+          "priceUsd": 0.00091174,
+          "txns24h": 162
+        },
+        {
+          "address": "uMptLrieqUd2MkqCjtVhpX4syRfkmKtbSABbvsUn8pX",
+          "symbol": "FROGZ",
+          "name": "Frogz",
+          "poolAddress": "3jqkuEy6K8zxGmbT6zKfrPLS3cjLUx8ijPFiUFcBCt4",
+          "createdAt": "2026-12-03T16:43:00.000Z",
+          "liquidityUsd": 47882,
+          "volume24hUsd": 70662,
+          "priceUsd": 0.00204317,
+          "txns24h": 651
+        },
+        {
+          "address": "vuWhQTfvnAELsh4Fkr4MJr6nUVymZNj1Fst5wo44Uem",
+          "symbol": "RUG",
+          "name": "RugRat",
+          "poolAddress": "E8xF4JWJ9VCsvHQQL6REUwbCcEwxWSGCxXGhKDQgx8B",
+          "createdAt": "2026-12-05T00:43:00.000Z",
+          "liquidityUsd": 252,
+          "volume24hUsd": 173,
+          "priceUsd": 0.00004124,
+          "txns24h": 3
+        },
+        {
+          "address": "JSWQi9HKRmYr5yMdvgZQzHFzqpFoP4rtnwz5BdLgm59",
+          "symbol": "GHOST",
+          "name": "GhostChain",
+          "poolAddress": "GhxaasKKceom1sU95AurBxNeXNPssNGTrQgApfajT5X",
+          "createdAt": "2026-12-04T08:43:00.000Z",
+          "liquidityUsd": 5541,
+          "volume24hUsd": 468,
+          "priceUsd": 0.00078465,
+          "txns24h": 9
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-07T01:00:00.000Z",
+      "tokens": [
+        {
+          "address": "CwR3iGBtaH2rTsxWszJ3VCpoLZCsqnRp7DfBnnqvftY",
+          "symbol": "MOONCAT",
+          "name": "MoonCat",
+          "poolAddress": "WVbuPjg3WpSp1M9KA3HfcTL1AZBFf9YMtnaZETeWPxE",
+          "createdAt": "2026-12-03T08:43:00.000Z",
+          "liquidityUsd": 156549,
+          "volume24hUsd": 119207,
+          "priceUsd": 0.00508441,
+          "txns24h": 1785
+        },
+        {
+          "address": "xaSzjeTZ9hv8VoxtDuSBiKrU2Lx7h1Vt76ScBah41sL",
+          "symbol": "SSTK",
+          "name": "SteadyStack",
+          "poolAddress": "qTB6H29jGu81dRUuboKkpobvyfsKk31HtwrchMSaKTr",
+          "createdAt": "2026-12-03T08:43:00.000Z",
+          "liquidityUsd": 259724,
+          "volume24hUsd": 72591,
+          "priceUsd": 0.00263141,
+          "txns24h": 1582
+        },
+        {
+          "address": "zzg9BK7NFnbtr2jQgimYEkHtoEJoN2kY5ixWKMw7U7G",
+          "symbol": "PUP",
+          "name": "SolPup",
+          "poolAddress": "JdgYV7oi3wcvPv9MnyBLRu9rxHxXfAMTdeG2NsqNDaH",
+          "createdAt": "2026-12-03T16:43:00.000Z",
+          "liquidityUsd": 54687,
+          "volume24hUsd": 32423,
+          "priceUsd": 0.00171605,
+          "txns24h": 330
+        },
+        {
+          "address": "d7q1BCZWTuDCSnkZhP6vnGhuGcPCr3p3ZN3DaGwyZkg",
+          "symbol": "WAGMI",
+          "name": "Wagmi Inu",
+          "poolAddress": "K2a3jU7qLNY5gEqSM5aaPbx43dssPXu8N3YCiQSK81V",
+          "createdAt": "2026-12-03T08:43:00.000Z",
+          "liquidityUsd": 37686,
+          "volume24hUsd": 35769,
+          "priceUsd": 0.00042875,
+          "txns24h": 334
+        },
+        {
+          "address": "zYG6oyjFKjyVQH516xhszYFof5nqMtUrEh3PHDb3WUg",
+          "symbol": "BLEED",
+          "name": "BleedFi",
+          "poolAddress": "ykD37Xe3DqczubkixnknZarn5fDHmVPJsdNur8LQuZG",
+          "createdAt": "2026-12-04T00:43:00.000Z",
+          "liquidityUsd": 38081,
+          "volume24hUsd": 23246,
+          "priceUsd": 0.00083107,
+          "txns24h": 321
+        },
+        {
+          "address": "uMptLrieqUd2MkqCjtVhpX4syRfkmKtbSABbvsUn8pX",
+          "symbol": "FROGZ",
+          "name": "Frogz",
+          "poolAddress": "3jqkuEy6K8zxGmbT6zKfrPLS3cjLUx8ijPFiUFcBCt4",
+          "createdAt": "2026-12-03T16:43:00.000Z",
+          "liquidityUsd": 26016,
+          "volume24hUsd": 41046,
+          "priceUsd": 0.00145686,
+          "txns24h": 360
+        },
+        {
+          "address": "vuWhQTfvnAELsh4Fkr4MJr6nUVymZNj1Fst5wo44Uem",
+          "symbol": "RUG",
+          "name": "RugRat",
+          "poolAddress": "E8xF4JWJ9VCsvHQQL6REUwbCcEwxWSGCxXGhKDQgx8B",
+          "createdAt": "2026-12-05T00:43:00.000Z",
+          "liquidityUsd": 257,
+          "volume24hUsd": 182,
+          "priceUsd": 0.00004158,
+          "txns24h": 3
+        },
+        {
+          "address": "JSWQi9HKRmYr5yMdvgZQzHFzqpFoP4rtnwz5BdLgm59",
+          "symbol": "GHOST",
+          "name": "GhostChain",
+          "poolAddress": "GhxaasKKceom1sU95AurBxNeXNPssNGTrQgApfajT5X",
+          "createdAt": "2026-12-04T08:43:00.000Z",
+          "liquidityUsd": 3811,
+          "volume24hUsd": 239,
+          "priceUsd": 0.0005796,
+          "txns24h": 2
+        },
+        {
+          "address": "VuHtdVXaHa59hN1Phqtob1H3NnAtVqxajuz1tikVCj6",
+          "symbol": "COMET",
+          "name": "CometCoin",
+          "poolAddress": "KvpVPpoqmKhmr96kkkHdrDr615z6GpnKedd1ijNGoFF",
+          "createdAt": "2026-12-07T00:43:00.000Z",
+          "liquidityUsd": 17121,
+          "volume24hUsd": 27224,
+          "priceUsd": 0.00258714,
+          "txns24h": 294
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-07T09:00:00.000Z",
+      "tokens": [
+        {
+          "address": "CwR3iGBtaH2rTsxWszJ3VCpoLZCsqnRp7DfBnnqvftY",
+          "symbol": "MOONCAT",
+          "name": "MoonCat",
+          "poolAddress": "WVbuPjg3WpSp1M9KA3HfcTL1AZBFf9YMtnaZETeWPxE",
+          "createdAt": "2026-12-03T08:43:00.000Z",
+          "liquidityUsd": 182801,
+          "volume24hUsd": 183247,
+          "priceUsd": 0.00538625,
+          "txns24h": 3562
+        },
+        {
+          "address": "xaSzjeTZ9hv8VoxtDuSBiKrU2Lx7h1Vt76ScBah41sL",
+          "symbol": "SSTK",
+          "name": "SteadyStack",
+          "poolAddress": "qTB6H29jGu81dRUuboKkpobvyfsKk31HtwrchMSaKTr",
+          "createdAt": "2026-12-03T08:43:00.000Z",
+          "liquidityUsd": 239117,
+          "volume24hUsd": 67839,
+          "priceUsd": 0.00235514,
+          "txns24h": 769
+        },
+        {
+          "address": "zzg9BK7NFnbtr2jQgimYEkHtoEJoN2kY5ixWKMw7U7G",
+          "symbol": "PUP",
+          "name": "SolPup",
+          "poolAddress": "JdgYV7oi3wcvPv9MnyBLRu9rxHxXfAMTdeG2NsqNDaH",
+          "createdAt": "2026-12-03T16:43:00.000Z",
+          "liquidityUsd": 49001,
+          "volume24hUsd": 29602,
+          "priceUsd": 0.0015906,
+          "txns24h": 240
+        },
+        {
+          "address": "d7q1BCZWTuDCSnkZhP6vnGhuGcPCr3p3ZN3DaGwyZkg",
+          "symbol": "WAGMI",
+          "name": "Wagmi Inu",
+          "poolAddress": "K2a3jU7qLNY5gEqSM5aaPbx43dssPXu8N3YCiQSK81V",
+          "createdAt": "2026-12-03T08:43:00.000Z",
+          "liquidityUsd": 49590,
+          "volume24hUsd": 60847,
+          "priceUsd": 0.00051371,
+          "txns24h": 500
+        },
+        {
+          "address": "zYG6oyjFKjyVQH516xhszYFof5nqMtUrEh3PHDb3WUg",
+          "symbol": "BLEED",
+          "name": "BleedFi",
+          "poolAddress": "ykD37Xe3DqczubkixnknZarn5fDHmVPJsdNur8LQuZG",
+          "createdAt": "2026-12-04T00:43:00.000Z",
+          "liquidityUsd": 34135,
+          "volume24hUsd": 15844,
+          "priceUsd": 0.00072418,
+          "txns24h": 147
+        },
+        {
+          "address": "uMptLrieqUd2MkqCjtVhpX4syRfkmKtbSABbvsUn8pX",
+          "symbol": "FROGZ",
+          "name": "Frogz",
+          "poolAddress": "3jqkuEy6K8zxGmbT6zKfrPLS3cjLUx8ijPFiUFcBCt4",
+          "createdAt": "2026-12-03T16:43:00.000Z",
+          "liquidityUsd": 15259,
+          "volume24hUsd": 28901,
+          "priceUsd": 0.00112923,
+          "txns24h": 232
+        },
+        {
+          "address": "vuWhQTfvnAELsh4Fkr4MJr6nUVymZNj1Fst5wo44Uem",
+          "symbol": "RUG",
+          "name": "RugRat",
+          "poolAddress": "E8xF4JWJ9VCsvHQQL6REUwbCcEwxWSGCxXGhKDQgx8B",
+          "createdAt": "2026-12-05T00:43:00.000Z",
+          "liquidityUsd": 236,
+          "volume24hUsd": 87,
+          "priceUsd": 0.00003836,
+          "txns24h": 2
+        },
+        {
+          "address": "JSWQi9HKRmYr5yMdvgZQzHFzqpFoP4rtnwz5BdLgm59",
+          "symbol": "GHOST",
+          "name": "GhostChain",
+          "poolAddress": "GhxaasKKceom1sU95AurBxNeXNPssNGTrQgApfajT5X",
+          "createdAt": "2026-12-04T08:43:00.000Z",
+          "liquidityUsd": 2756,
+          "volume24hUsd": 148,
+          "priceUsd": 0.00047033,
+          "txns24h": 2
+        },
+        {
+          "address": "VuHtdVXaHa59hN1Phqtob1H3NnAtVqxajuz1tikVCj6",
+          "symbol": "COMET",
+          "name": "CometCoin",
+          "poolAddress": "KvpVPpoqmKhmr96kkkHdrDr615z6GpnKedd1ijNGoFF",
+          "createdAt": "2026-12-07T00:43:00.000Z",
+          "liquidityUsd": 23556,
+          "volume24hUsd": 36562,
+          "priceUsd": 0.00317743,
+          "txns24h": 724
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-07T17:00:00.000Z",
+      "tokens": [
+        {
+          "address": "CwR3iGBtaH2rTsxWszJ3VCpoLZCsqnRp7DfBnnqvftY",
+          "symbol": "MOONCAT",
+          "name": "MoonCat",
+          "poolAddress": "WVbuPjg3WpSp1M9KA3HfcTL1AZBFf9YMtnaZETeWPxE",
+          "createdAt": "2026-12-03T08:43:00.000Z",
+          "liquidityUsd": 202137,
+          "volume24hUsd": 185689,
+          "priceUsd": 0.00545167,
+          "txns24h": 2867
+        },
+        {
+          "address": "xaSzjeTZ9hv8VoxtDuSBiKrU2Lx7h1Vt76ScBah41sL",
+          "symbol": "SSTK",
+          "name": "SteadyStack",
+          "poolAddress": "qTB6H29jGu81dRUuboKkpobvyfsKk31HtwrchMSaKTr",
+          "createdAt": "2026-12-03T08:43:00.000Z",
+          "liquidityUsd": 234358,
+          "volume24hUsd": 79463,
+          "priceUsd": 0.00238873,
+          "txns24h": 656
+        },
+        {
+          "address": "zzg9BK7NFnbtr2jQgimYEkHtoEJoN2kY5ixWKMw7U7G",
+          "symbol": "PUP",
+          "name": "SolPup",
+          "poolAddress": "JdgYV7oi3wcvPv9MnyBLRu9rxHxXfAMTdeG2NsqNDaH",
+          "createdAt": "2026-12-03T16:43:00.000Z",
+          "liquidityUsd": 47115,
+          "volume24hUsd": 27854,
+          "priceUsd": 0.00166027,
+          "txns24h": 257
+        },
+        {
+          "address": "d7q1BCZWTuDCSnkZhP6vnGhuGcPCr3p3ZN3DaGwyZkg",
+          "symbol": "WAGMI",
+          "name": "Wagmi Inu",
+          "poolAddress": "K2a3jU7qLNY5gEqSM5aaPbx43dssPXu8N3YCiQSK81V",
+          "createdAt": "2026-12-03T08:43:00.000Z",
+          "liquidityUsd": 61437,
+          "volume24hUsd": 64134,
+          "priceUsd": 0.00062445,
+          "txns24h": 1101
+        },
+        {
+          "address": "zYG6oyjFKjyVQH516xhszYFof5nqMtUrEh3PHDb3WUg",
+          "symbol": "BLEED",
+          "name": "BleedFi",
+          "poolAddress": "ykD37Xe3DqczubkixnknZarn5fDHmVPJsdNur8LQuZG",
+          "createdAt": "2026-12-04T00:43:00.000Z",
+          "liquidityUsd": 31399,
+          "volume24hUsd": 15866,
+          "priceUsd": 0.00064537,
+          "txns24h": 140
+        },
+        {
+          "address": "uMptLrieqUd2MkqCjtVhpX4syRfkmKtbSABbvsUn8pX",
+          "symbol": "FROGZ",
+          "name": "Frogz",
+          "poolAddress": "3jqkuEy6K8zxGmbT6zKfrPLS3cjLUx8ijPFiUFcBCt4",
+          "createdAt": "2026-12-03T16:43:00.000Z",
+          "liquidityUsd": 8002,
+          "volume24hUsd": 14903,
+          "priceUsd": 0.0007165,
+          "txns24h": 229
+        },
+        {
+          "address": "vuWhQTfvnAELsh4Fkr4MJr6nUVymZNj1Fst5wo44Uem",
+          "symbol": "RUG",
+          "name": "RugRat",
+          "poolAddress": "E8xF4JWJ9VCsvHQQL6REUwbCcEwxWSGCxXGhKDQgx8B",
+          "createdAt": "2026-12-05T00:43:00.000Z",
+          "liquidityUsd": 237,
+          "volume24hUsd": 89,
+          "priceUsd": 0.00004116,
+          "txns24h": 2
+        },
+        {
+          "address": "JSWQi9HKRmYr5yMdvgZQzHFzqpFoP4rtnwz5BdLgm59",
+          "symbol": "GHOST",
+          "name": "GhostChain",
+          "poolAddress": "GhxaasKKceom1sU95AurBxNeXNPssNGTrQgApfajT5X",
+          "createdAt": "2026-12-04T08:43:00.000Z",
+          "liquidityUsd": 1959,
+          "volume24hUsd": 78,
+          "priceUsd": 0.00039442,
+          "txns24h": 1
+        },
+        {
+          "address": "VuHtdVXaHa59hN1Phqtob1H3NnAtVqxajuz1tikVCj6",
+          "symbol": "COMET",
+          "name": "CometCoin",
+          "poolAddress": "KvpVPpoqmKhmr96kkkHdrDr615z6GpnKedd1ijNGoFF",
+          "createdAt": "2026-12-07T00:43:00.000Z",
+          "liquidityUsd": 28818,
+          "volume24hUsd": 41262,
+          "priceUsd": 0.00354037,
+          "txns24h": 362
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-08T01:00:00.000Z",
+      "tokens": [
+        {
+          "address": "CwR3iGBtaH2rTsxWszJ3VCpoLZCsqnRp7DfBnnqvftY",
+          "symbol": "MOONCAT",
+          "name": "MoonCat",
+          "poolAddress": "WVbuPjg3WpSp1M9KA3HfcTL1AZBFf9YMtnaZETeWPxE",
+          "createdAt": "2026-12-03T08:43:00.000Z",
+          "liquidityUsd": 224900,
+          "volume24hUsd": 187273,
+          "priceUsd": 0.00625885,
+          "txns24h": 2037
+        },
+        {
+          "address": "xaSzjeTZ9hv8VoxtDuSBiKrU2Lx7h1Vt76ScBah41sL",
+          "symbol": "SSTK",
+          "name": "SteadyStack",
+          "poolAddress": "qTB6H29jGu81dRUuboKkpobvyfsKk31HtwrchMSaKTr",
+          "createdAt": "2026-12-03T08:43:00.000Z",
+          "liquidityUsd": 222013,
+          "volume24hUsd": 92555,
+          "priceUsd": 0.0023203,
+          "txns24h": 1283
+        },
+        {
+          "address": "zzg9BK7NFnbtr2jQgimYEkHtoEJoN2kY5ixWKMw7U7G",
+          "symbol": "PUP",
+          "name": "SolPup",
+          "poolAddress": "JdgYV7oi3wcvPv9MnyBLRu9rxHxXfAMTdeG2NsqNDaH",
+          "createdAt": "2026-12-03T16:43:00.000Z",
+          "liquidityUsd": 45763,
+          "volume24hUsd": 30005,
+          "priceUsd": 0.00175028,
+          "txns24h": 265
+        },
+        {
+          "address": "d7q1BCZWTuDCSnkZhP6vnGhuGcPCr3p3ZN3DaGwyZkg",
+          "symbol": "WAGMI",
+          "name": "Wagmi Inu",
+          "poolAddress": "K2a3jU7qLNY5gEqSM5aaPbx43dssPXu8N3YCiQSK81V",
+          "createdAt": "2026-12-03T08:43:00.000Z",
+          "liquidityUsd": 30827,
+          "volume24hUsd": 28987,
+          "priceUsd": 0.00043371,
+          "txns24h": 598
+        },
+        {
+          "address": "zYG6oyjFKjyVQH516xhszYFof5nqMtUrEh3PHDb3WUg",
+          "symbol": "BLEED",
+          "name": "BleedFi",
+          "poolAddress": "ykD37Xe3DqczubkixnknZarn5fDHmVPJsdNur8LQuZG",
+          "createdAt": "2026-12-04T00:43:00.000Z",
+          "liquidityUsd": 25084,
+          "volume24hUsd": 9621,
+          "priceUsd": 0.00059727,
+          "txns24h": 111
+        },
+        {
+          "address": "uMptLrieqUd2MkqCjtVhpX4syRfkmKtbSABbvsUn8pX",
+          "symbol": "FROGZ",
+          "name": "Frogz",
+          "poolAddress": "3jqkuEy6K8zxGmbT6zKfrPLS3cjLUx8ijPFiUFcBCt4",
+          "createdAt": "2026-12-03T16:43:00.000Z",
+          "liquidityUsd": 4371,
+          "volume24hUsd": 8355,
+          "priceUsd": 0.00053455,
+          "txns24h": 125
+        },
+        {
+          "address": "vuWhQTfvnAELsh4Fkr4MJr6nUVymZNj1Fst5wo44Uem",
+          "symbol": "RUG",
+          "name": "RugRat",
+          "poolAddress": "E8xF4JWJ9VCsvHQQL6REUwbCcEwxWSGCxXGhKDQgx8B",
+          "createdAt": "2026-12-05T00:43:00.000Z",
+          "liquidityUsd": 249,
+          "volume24hUsd": 77,
+          "priceUsd": 0.00004568,
+          "txns24h": 1
+        },
+        {
+          "address": "JSWQi9HKRmYr5yMdvgZQzHFzqpFoP4rtnwz5BdLgm59",
+          "symbol": "GHOST",
+          "name": "GhostChain",
+          "poolAddress": "GhxaasKKceom1sU95AurBxNeXNPssNGTrQgApfajT5X",
+          "createdAt": "2026-12-04T08:43:00.000Z",
+          "liquidityUsd": 1485,
+          "volume24hUsd": 45,
+          "priceUsd": 0.00032815,
+          "txns24h": 1
+        },
+        {
+          "address": "VuHtdVXaHa59hN1Phqtob1H3NnAtVqxajuz1tikVCj6",
+          "symbol": "COMET",
+          "name": "CometCoin",
+          "poolAddress": "KvpVPpoqmKhmr96kkkHdrDr615z6GpnKedd1ijNGoFF",
+          "createdAt": "2026-12-07T00:43:00.000Z",
+          "liquidityUsd": 37577,
+          "volume24hUsd": 55884,
+          "priceUsd": 0.0040286,
+          "txns24h": 672
+        },
+        {
+          "address": "txLJsTLEJyvPADPQh1oy9eb7v2muwufjqpFuCuGxApi",
+          "symbol": "FRESH",
+          "name": "FreshMint",
+          "poolAddress": "fSuW2tNc884ReGRSVWfnjZKDazAGKRgxKZZdjsStyhg",
+          "createdAt": "2026-12-08T00:43:00.000Z",
+          "liquidityUsd": 26902,
+          "volume24hUsd": 22957,
+          "priceUsd": 0.00021016,
+          "txns24h": 369
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-08T09:00:00.000Z",
+      "tokens": [
+        {
+          "address": "CwR3iGBtaH2rTsxWszJ3VCpoLZCsqnRp7DfBnnqvftY",
+          "symbol": "MOONCAT",
+          "name": "MoonCat",
+          "poolAddress": "WVbuPjg3WpSp1M9KA3HfcTL1AZBFf9YMtnaZETeWPxE",
+          "createdAt": "2026-12-03T08:43:00.000Z",
+          "liquidityUsd": 256272,
+          "volume24hUsd": 210857,
+          "priceUsd": 0.00694609,
+          "txns24h": 1786
+        },
+        {
+          "address": "xaSzjeTZ9hv8VoxtDuSBiKrU2Lx7h1Vt76ScBah41sL",
+          "symbol": "SSTK",
+          "name": "SteadyStack",
+          "poolAddress": "qTB6H29jGu81dRUuboKkpobvyfsKk31HtwrchMSaKTr",
+          "createdAt": "2026-12-03T08:43:00.000Z",
+          "liquidityUsd": 243980,
+          "volume24hUsd": 74530,
+          "priceUsd": 0.00244783,
+          "txns24h": 741
+        },
+        {
+          "address": "zzg9BK7NFnbtr2jQgimYEkHtoEJoN2kY5ixWKMw7U7G",
+          "symbol": "PUP",
+          "name": "SolPup",
+          "poolAddress": "JdgYV7oi3wcvPv9MnyBLRu9rxHxXfAMTdeG2NsqNDaH",
+          "createdAt": "2026-12-03T16:43:00.000Z",
+          "liquidityUsd": 44857,
+          "volume24hUsd": 26359,
+          "priceUsd": 0.00161811,
+          "txns24h": 353
+        },
+        {
+          "address": "d7q1BCZWTuDCSnkZhP6vnGhuGcPCr3p3ZN3DaGwyZkg",
+          "symbol": "WAGMI",
+          "name": "Wagmi Inu",
+          "poolAddress": "K2a3jU7qLNY5gEqSM5aaPbx43dssPXu8N3YCiQSK81V",
+          "createdAt": "2026-12-03T08:43:00.000Z",
+          "liquidityUsd": 39669,
+          "volume24hUsd": 38081,
+          "priceUsd": 0.00048317,
+          "txns24h": 530
+        },
+        {
+          "address": "zYG6oyjFKjyVQH516xhszYFof5nqMtUrEh3PHDb3WUg",
+          "symbol": "BLEED",
+          "name": "BleedFi",
+          "poolAddress": "ykD37Xe3DqczubkixnknZarn5fDHmVPJsdNur8LQuZG",
+          "createdAt": "2026-12-04T00:43:00.000Z",
+          "liquidityUsd": 23534,
+          "volume24hUsd": 13743,
+          "priceUsd": 0.00057629,
+          "txns24h": 133
+        },
+        {
+          "address": "uMptLrieqUd2MkqCjtVhpX4syRfkmKtbSABbvsUn8pX",
+          "symbol": "FROGZ",
+          "name": "Frogz",
+          "poolAddress": "3jqkuEy6K8zxGmbT6zKfrPLS3cjLUx8ijPFiUFcBCt4",
+          "createdAt": "2026-12-03T16:43:00.000Z",
+          "liquidityUsd": 2382,
+          "volume24hUsd": 4666,
+          "priceUsd": 0.00035617,
+          "txns24h": 66
+        },
+        {
+          "address": "vuWhQTfvnAELsh4Fkr4MJr6nUVymZNj1Fst5wo44Uem",
+          "symbol": "RUG",
+          "name": "RugRat",
+          "poolAddress": "E8xF4JWJ9VCsvHQQL6REUwbCcEwxWSGCxXGhKDQgx8B",
+          "createdAt": "2026-12-05T00:43:00.000Z",
+          "liquidityUsd": 249,
+          "volume24hUsd": 72,
+          "priceUsd": 0.00004423,
+          "txns24h": 1
+        },
+        {
+          "address": "JSWQi9HKRmYr5yMdvgZQzHFzqpFoP4rtnwz5BdLgm59",
+          "symbol": "GHOST",
+          "name": "GhostChain",
+          "poolAddress": "GhxaasKKceom1sU95AurBxNeXNPssNGTrQgApfajT5X",
+          "createdAt": "2026-12-04T08:43:00.000Z",
+          "liquidityUsd": 1027,
+          "volume24hUsd": 26,
+          "priceUsd": 0.00026878,
+          "txns24h": 1
+        },
+        {
+          "address": "VuHtdVXaHa59hN1Phqtob1H3NnAtVqxajuz1tikVCj6",
+          "symbol": "COMET",
+          "name": "CometCoin",
+          "poolAddress": "KvpVPpoqmKhmr96kkkHdrDr615z6GpnKedd1ijNGoFF",
+          "createdAt": "2026-12-07T00:43:00.000Z",
+          "liquidityUsd": 47331,
+          "volume24hUsd": 53135,
+          "priceUsd": 0.00442922,
+          "txns24h": 632
+        },
+        {
+          "address": "txLJsTLEJyvPADPQh1oy9eb7v2muwufjqpFuCuGxApi",
+          "symbol": "FRESH",
+          "name": "FreshMint",
+          "poolAddress": "fSuW2tNc884ReGRSVWfnjZKDazAGKRgxKZZdjsStyhg",
+          "createdAt": "2026-12-08T00:43:00.000Z",
+          "liquidityUsd": 23551,
+          "volume24hUsd": 21432,
+          "priceUsd": 0.00018474,
+          "txns24h": 179
+        }
+      ]
+    }
+  ]
+}
