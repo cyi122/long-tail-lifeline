@@ -62,6 +62,15 @@ CoinGecko Onchain API ──► npm run snapshot ──► data/snapshots.json
 3. **Report + oracle.** A single self-contained HTML report (headline
    cohort stats, Survivors, Graveyard, per-token liquidity sparklines),
    and the same verdicts exposed to other agents via MCP and CLI.
+4. **Daily brief.** Every report run also writes a dated brief
+   (`report/brief-YYYY-MM-DD.md`): who died since yesterday, who is on the
+   DYING watchlist, the biggest liquidity losses, and which newborn pools
+   entered tracking — each line carrying its numbers and a Solscan link.
+   The growing stack of briefs is the unattended agent's paper trail:
+   [2026-12-08](report/brief-2026-12-08.md) ·
+   [2026-12-09](report/brief-2026-12-09.md) ·
+   [2026-12-10](report/brief-2026-12-10.md) (8 newly dead, cohort death
+   rate 30%).
 
 ## Cohort methodology — no survivorship bias
 
@@ -170,7 +179,8 @@ only the built-in `fetch`, so there is nothing to install.
 
 ```bash
 npm run snapshot   # fetch current pools (live) and append observations
-npm run report     # score all tokens, regenerate report/index.html + data.json
+npm run report     # score all tokens, regenerate report + daily briefs
+npm run brief      # regenerate report/brief-YYYY-MM-DD.md for every snapshot day
 npm run check -- <mint|symbol>   # ask the survival oracle (see above)
 npm run mcp        # start the MCP stdio server
 npm run demo       # reset from bundled sample data and run the full pipeline
@@ -236,7 +246,8 @@ latest sighting for the living, over judged cohort tokens only.
 │   ├── make-screenshots.py     # render README panels from report/data.json
 │   ├── test-cohort.js          # offline test: multi-pool re-observation
 │   ├── test-score.js           # offline test: cohort discipline
-│   └── test-mcp.js             # offline test: MCP stdio round-trip
+│   ├── test-mcp.js             # offline test: MCP stdio round-trip
+│   └── test-brief.js           # offline test: daily brief generation
 ├── src/
 │   ├── config.js               # .env loading + configuration
 │   ├── coingecko.js            # CoinGecko Onchain client + response parsing
@@ -247,6 +258,7 @@ latest sighting for the living, over judged cohort tokens only.
 │   ├── check.js                # `npm run check` CLI
 │   ├── snapshot.js             # `npm run snapshot`
 │   ├── report.js               # `npm run report` (HTML + JSON report)
+│   ├── brief.js                # `npm run brief` (dated daily briefs)
 │   └── demo.js                 # `npm run demo`
 ├── .env.example
 ├── package.json

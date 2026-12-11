@@ -5,6 +5,7 @@ const path = require('path');
 const config = require('./config');
 const store = require('./store');
 const { analyzeAll } = require('./score');
+const { generateBriefs } = require('./brief');
 
 /**
  * `npm run report`
@@ -276,13 +277,16 @@ function generateReport() {
   const htmlPath = path.join(config.reportDir, 'index.html');
   store.writeJson(dataPath, { generatedAt, stats, tokens });
   fs.writeFileSync(htmlPath, buildHtml(tokens, stats, generatedAt), 'utf8');
+  // Each report run also extends the dated daily-brief series
+  // (report/brief-YYYY-MM-DD.md) — see src/brief.js.
+  const briefs = generateBriefs(observations);
 
   console.log(
     `[report] birth cohort ${stats.cohortTracked} (judged ${stats.cohortJudged}: ` +
       `${stats.cohortDead} dead = ${stats.cohortDeathPct}%, ${stats.cohortAlive} alive; ` +
       `stillborn ${stats.stillbornCount}, insufficient ${stats.insufficientCount}) ` +
       `+ ${stats.incumbentCount} incumbents, from ${observations.length} observations ` +
-      `→ report/index.html + report/data.json`
+      `→ report/index.html + report/data.json + ${briefs.length} daily brief(s)`
   );
   return { tokens, stats };
 }

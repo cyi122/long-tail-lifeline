@@ -1,5 +1,5 @@
 {
-  "description": "Long-Tail Lifeline — Solana Token Survival Radar. An autonomous agent that tracks newly launched long-tail Solana tokens via the CoinGecko Onchain API, scores their survival over time, publishes a static survival report, and answers other agents through an MCP survival oracle (survival_check / graveyard / dying_watchlist).",
+  "description": "Long-Tail Lifeline \u2014 Solana Token Survival Radar. An autonomous agent that tracks newly launched long-tail Solana tokens via the CoinGecko Onchain API, scores their survival over time, publishes a static survival report, and answers other agents through an MCP survival oracle (survival_check / graveyard / dying_watchlist).",
   "engines": {
     "node": ">=20"
   },
@@ -10,9 +10,10 @@
     "demo": "node src/demo.js",
     "report": "node src/report.js",
     "snapshot": "node src/snapshot.js",
-    "test": "node scripts/test-cohort.js && node scripts/test-score.js && node scripts/test-mcp.js",
+    "test": "node scripts/test-cohort.js && node scripts/test-score.js && node scripts/test-mcp.js && node scripts/test-brief.js",
     "mcp": "node src/mcp.js",
-    "check": "node src/check.js"
+    "check": "node src/check.js",
+    "brief": "node src/brief.js"
   },
   "type": "commonjs",
   "version": "1.0.0",
