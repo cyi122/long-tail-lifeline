@@ -2,3 +2,9 @@
 node_modules/
 data/.demo-state.json
 data/snapshots.demo-backup.json
+
+# local-only, never publish
+fix.sh
+COMPETITIVENESS.md
+demo/build/
+demo/*.mp4

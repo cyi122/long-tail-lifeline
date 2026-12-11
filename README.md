@@ -2,6 +2,7 @@
 
 **Live report: https://cyi122.github.io/long-tail-lifeline/report/**
 · Repo: https://github.com/cyi122/long-tail-lifeline
+· **Demo video (2:03): https://drive.google.com/file/d/1Mez6KOXHAGX_UE-_8pz7L97wUfCATUvN/view**
 
 An autonomous agent that keeps coming back to the same newborn Solana
 pools and records who is still alive — then answers other agents, over
