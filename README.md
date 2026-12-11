@@ -1,22 +1,39 @@
 # Long-Tail Lifeline — Solana Token Survival Radar
 
-An autonomous agent that discovers newly launched and trending long-tail
-token pools on **Solana**, snapshots their liquidity, volume and price over
-time, computes a **Survival Score** for every token, and publishes a static
-**survival report**: who is thriving, who is quietly bleeding out, and who
-is already in the graveyard.
+**Live report: https://cyi122.github.io/long-tail-lifeline/report/**
+· Repo: https://github.com/cyi122/long-tail-lifeline
+
+An autonomous agent that keeps coming back to the same newborn Solana
+pools and records who is still alive — then answers other agents, over
+MCP, when they ask *"is this token dying?"*
+
+> **As of 2026-12-10:** 302 observations · 126 tokens tracked across
+> 3 days of snapshots (2026-12-08 → 2026-12-10). Of the 100-pool birth
+> cohort, 50 can be judged so far — **15 are already dead (30%)**,
+> median time to death **24h**. 9 were stillborn, 41 are too new to call.
+> Data by CoinGecko API.
+
+![Report headline](docs/screenshots/report-headline.svg)
+
+![Graveyard](docs/screenshots/graveyard.svg)
+
+![Survival oracle CLI](docs/screenshots/oracle-cli.svg)
 
 ## Why
 
-Thousands of long-tail tokens launch on Solana every week, and most of them
-die within days. The death is quiet: the pool still exists, the token still
-shows a price on a chart, but the liquidity is gone and there is no way out.
-Explorers show you a token's *present*; almost nobody tracks its *survival*
-systematically — how much of its peak liquidity is still there, how long it
-has actually lived, whether anyone still trades it.
+Thousands of long-tail tokens launch on Solana every week, and most of
+them die within days. The death is quiet: the pool still exists, the
+token still shows a price on a chart, but the liquidity is gone and
+there is no way out. Explorers show you a token's *present*; almost
+nobody tracks its *survival* systematically — how much of its peak
+liquidity is still there, how long it has actually lived, whether
+anyone still trades it.
 
-Long-Tail Lifeline is the missing instrument panel: it keeps coming back,
-takes the same measurements, and turns them into a survival verdict.
+One-shot "risk score" tools answer from a single moment. Long-Tail
+Lifeline answers from a **timeline**: it discovers newborn pools,
+re-observes every pool it has ever tracked on each run, and builds a
+longitudinal record per token. The verdicts — and the death rate —
+come from watching the same pools live and die over days.
 
 ## How it works
 
@@ -25,49 +42,113 @@ CoinGecko Onchain API ──► npm run snapshot ──► data/snapshots.json
                                                       │
                                                       ▼
                               score.js (Survival Score + status)
-                                                      │
-                                                      ▼
-                     npm run report ──► report/index.html + report/data.json
+                                       │                    │
+                                       ▼                    ▼
+                     npm run report ──► report/    oracle.js ──► MCP server (npm run mcp)
+                     (static survival report)                └─► CLI check (npm run check)
 ```
 
 1. **Snapshot.** Fetch Solana's new and trending pools from CoinGecko and
    append one timestamped observation per token (liquidity, 24h volume,
-   price, transactions, pool creation time). Every run also **re-observes
-   all previously tracked pools** via the multi-pool endpoint
-   (`/onchain/networks/solana/pools/multi/{addresses}`, chunked at 30),
-   so each token builds a real timeline instead of a single sighting —
-   without this, new/trending churn leaves most tokens with one data
-   point and there is no survival curve to score. Run it on a schedule
-   (cron, CI, a loop) to build the timeline.
+   price, transactions, pool creation time). Every run also
+   **re-observes all previously tracked pools** via the multi-pool
+   endpoint, so each token builds a real timeline instead of a single
+   sighting. Run it on a schedule (cron, CI, a loop) — the agent works
+   unattended and the dataset compounds.
 2. **Score.** For every token, compare its latest liquidity to its peak,
-   measure its age, activity and trend, and assign a Survival Score and a
-   status: `THRIVING` / `STABLE` / `DYING` / `DEAD`.
-3. **Report.** A single self-contained HTML page (no external assets) with
-   headline stats — tokens tracked, % still alive, median survival time,
-   biggest survivor, biggest collapse — a Survivors table, a Graveyard
-   table, and per-token liquidity sparklines.
+   measure its age, activity and trend, and assign a Survival Score and
+   a status: `THRIVING` / `STABLE` / `DYING` / `DEAD` — plus `STILLBORN`
+   and `INSUFFICIENT DATA` for tokens the data cannot judge yet.
+3. **Report + oracle.** A single self-contained HTML report (headline
+   cohort stats, Survivors, Graveyard, per-token liquidity sparklines),
+   and the same verdicts exposed to other agents via MCP and CLI.
 
-## CoinGecko API is the core data source
+## Cohort methodology — no survivorship bias
 
-All market data comes from the **CoinGecko Onchain API** (network `solana`):
+Headline statistics describe the **birth cohort only**: pools that were
+≤7 days old when first sighted. Older pools picked up from the trending
+list ("incumbents" — Fartcoin, ZEC, …) are survivors by construction;
+counting them inflates the survival rate, so they are tracked and shown
+separately but never enter the headline numbers.
+
+Within the cohort, a token is only **judged** when the data supports a
+verdict: peak liquidity ≥ $500 (below that it is `STILLBORN` — it never
+had a market to lose) and either ≥3 observations or an observed death.
+Everything else is `INSUFFICIENT DATA` — a token sighted once has 100%
+retention by construction and must not be labelled THRIVING. The death
+rate's denominator is the judged subset, and every count is printed
+next to the rate.
+
+## Ask the oracle (MCP + CLI)
+
+The survival oracle is an MCP stdio server (zero dependencies,
+hand-rolled JSON-RPC) exposing four tools:
+
+| Tool | Answers |
+| --- | --- |
+| `survival_check(mint)` | verdict, score, retention, observation count, liquidity curve for one token |
+| `graveyard(limit?)` | judged birth-cohort tokens confirmed dead, largest peak first |
+| `dying_watchlist()` | judged tokens bleeding out (DYING or <50% retention), worst first |
+| `cohort_stats()` | headline cohort numbers, with denominators and methodology |
+
+Tokens outside the tracked cohort return `found: false` — the oracle
+only answers from its own longitudinal data and never invents a score.
+
+**Claude Code:**
+
+```bash
+claude mcp add long-tail-lifeline -- node /absolute/path/to/long-tail-lifeline/src/mcp.js
+# then ask: "use survival_check on <mint> — is this token dying?"
+```
+
+**Cursor** (`.cursor/mcp.json`):
+
+```json
+{
+  "mcpServers": {
+    "long-tail-lifeline": {
+      "command": "node",
+      "args": ["/absolute/path/to/long-tail-lifeline/src/mcp.js"]
+    }
+  }
+}
+```
+
+**CLI** (same oracle, for humans):
+
+```bash
+npm run check -- Karabaş          # or a mint address
+npm run check -- --graveyard      # who died, biggest peak first
+npm run check -- --watchlist      # who is bleeding out
+npm run check -- --stats          # cohort headline numbers
+npm run check -- --stats --json   # machine-readable
+```
+
+## How CoinGecko API is used
+
+All market data comes from the **CoinGecko Onchain API** (network
+`solana`). Data by CoinGecko API.
 
 | Endpoint | Used for |
 | --- | --- |
-| `GET /onchain/networks/solana/new_pools` | discovering freshly launched pools |
-| `GET /onchain/networks/solana/trending_pools` | discovering pools gaining attention |
+| `GET /onchain/networks/solana/new_pools` | discovering freshly launched pools (the birth cohort) |
+| `GET /onchain/networks/solana/trending_pools` | discovering pools gaining attention (incumbents) |
+| `GET /onchain/networks/solana/pools/multi/{addresses}` | **re-observing every previously tracked pool** (chunked at 30) — this is what turns sightings into survival timelines |
 
 From each pool the agent reads `reserve_in_usd` (liquidity),
 `volume_usd.h24`, `base_token_price_usd`, `transactions.h24` and
 `pool_created_at`, resolving the base token through the response's
-`relationships` / `included` resources. Per-pool detail endpoints
-(`/onchain/networks/solana/pools/{address}`) can be added without changing
-the pipeline — the parser (`src/coingecko.js`) already isolates the
-response-shape assumptions.
+`relationships` / `included` resources. The parser (`src/coingecko.js`)
+isolates the response-shape assumptions from the rest of the pipeline.
 
-**Solana usage:** every tracked asset is a Solana onchain pool/token. The
-report links each token to its Solscan page
-(`https://solscan.io/token/<mint>`), and pool/token addresses are native
-Solana base58 addresses throughout.
+## How Solana is used
+
+Every tracked asset is a Solana onchain pool/token: discovery is scoped
+to the `solana` network, pool and mint addresses are native Solana
+base58 addresses throughout, and the report, CLI and MCP answers link
+each token to its Solscan page (`https://solscan.io/token/<mint>`).
+The survival question itself is Solana-specific — long-tail launchpad
+pools whose liquidity can vanish while a price still shows on a chart.
 
 ## Setup
 
@@ -82,16 +163,18 @@ COINGECKO_API_KEY=your-key-here
 # optional: COINGECKO_BASE_URL=https://pro-api.coingecko.com/api/v3
 ```
 
-Requirements: Node.js ≥ 20. **Zero npm dependencies** — the agent uses only
-the built-in `fetch`, so there is nothing to install.
+Requirements: Node.js ≥ 20. **Zero npm dependencies** — the agent uses
+only the built-in `fetch`, so there is nothing to install.
 
 ## Commands
 
 ```bash
 npm run snapshot   # fetch current pools (live) and append observations
 npm run report     # score all tokens, regenerate report/index.html + data.json
+npm run check -- <mint|symbol>   # ask the survival oracle (see above)
+npm run mcp        # start the MCP stdio server
 npm run demo       # reset from bundled sample data and run the full pipeline
-npm test           # offline test of cohort re-observation (no key, no network)
+npm test           # offline tests: cohort re-observation, cohort discipline, MCP server
 ```
 
 > ⚠️ Never run `npm run demo` on a store holding live snapshots: it resets
@@ -110,6 +193,8 @@ December 2026.
 - `npm run snapshot` in demo mode replays one 8-hour slice at a time, so
   you can watch the radar fill up (and the graveyard claim its victims)
   step by step.
+- `npm run check` / `npm run mcp` answer from whatever is in the store,
+  sample or live.
 
 ## Survival Score
 
@@ -129,9 +214,11 @@ Status thresholds (retention = latest ÷ peak liquidity):
 - **STABLE** — retention 35–80%
 - **THRIVING** — retention > 80%, or liquidity grown ≥ 20% above first
   sighting while keeping at least half of peak liquidity
+- **STILLBORN** — peak liquidity never reached $500
+- **INSUFFICIENT DATA** — fewer than 3 observations and not observed dead
 
 Median survival time counts birth → death for dead tokens and birth →
-latest sighting for the living.
+latest sighting for the living, over judged cohort tokens only.
 
 ## Project structure
 
@@ -140,16 +227,24 @@ latest sighting for the living.
 ├── data/
 │   ├── sample-snapshots.json   # fabricated demo dataset (16 time-slices)
 │   └── snapshots.json          # the live/demo observation store (generated)
+├── docs/screenshots/           # README panels, rendered from report data
 ├── report/
 │   ├── index.html              # the survival report (generated)
 │   └── data.json               # the computed table (generated)
 ├── scripts/
-│   └── generate-sample.js      # deterministic generator for the demo dataset
+│   ├── generate-sample.js      # deterministic generator for the demo dataset
+│   ├── make-screenshots.py     # render README panels from report/data.json
+│   ├── test-cohort.js          # offline test: multi-pool re-observation
+│   ├── test-score.js           # offline test: cohort discipline
+│   └── test-mcp.js             # offline test: MCP stdio round-trip
 ├── src/
 │   ├── config.js               # .env loading + configuration
 │   ├── coingecko.js            # CoinGecko Onchain client + response parsing
 │   ├── store.js                # JSON observation store
-│   ├── score.js                # Survival Score + status engine
+│   ├── score.js                # Survival Score + status + cohort engine
+│   ├── oracle.js               # query layer shared by MCP + CLI
+│   ├── mcp.js                  # MCP stdio server (survival oracle)
+│   ├── check.js                # `npm run check` CLI
 │   ├── snapshot.js             # `npm run snapshot`
 │   ├── report.js               # `npm run report` (HTML + JSON report)
 │   └── demo.js                 # `npm run demo`
@@ -160,11 +255,12 @@ latest sighting for the living.
 
 ## Hackathon note
 
-Built in December 2026 for the **Superteam × CoinGecko "Long Tail"
-hackathon**, AI Agents track. The agent is deliberately boring technology —
-plain Node.js, a JSON file, a static page — because the interesting part is
-the discipline: keep measuring the long tail, and tell the truth about who
-survived.
+Built from scratch 1–15 Dec 2026 for the **Superteam × CoinGecko
+"Long Tail" hackathon**, AI Agents track. The agent is deliberately
+boring technology — plain Node.js, a JSON file, a static page, a
+hand-rolled MCP server — because the interesting part is the
+discipline: keep measuring the long tail, refuse to judge what the
+data cannot support, and tell the truth about who survived.
 
 ## License
 

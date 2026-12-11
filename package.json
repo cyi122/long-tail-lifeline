@@ -1,1 +1,23 @@
-{"description":"Long-Tail Lifeline — Solana Token Survival Radar. An autonomous agent that tracks newly launched / trending long-tail Solana tokens via the CoinGecko Onchain API, scores their survival over time, and publishes a static survival report.","engines":{"node":">=20"},"license":"MIT","name":"long-tail-lifeline","private":true,"scripts":{"demo":"node src/demo.js","report":"node src/report.js","snapshot":"node src/snapshot.js","test":"node scripts/test-cohort.js"},"type":"commonjs","version":"1.0.0"}
+{
+  "description": "Long-Tail Lifeline — Solana Token Survival Radar. An autonomous agent that tracks newly launched long-tail Solana tokens via the CoinGecko Onchain API, scores their survival over time, publishes a static survival report, and answers other agents through an MCP survival oracle (survival_check / graveyard / dying_watchlist).",
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "name": "long-tail-lifeline",
+  "private": true,
+  "scripts": {
+    "demo": "node src/demo.js",
+    "report": "node src/report.js",
+    "snapshot": "node src/snapshot.js",
+    "test": "node scripts/test-cohort.js && node scripts/test-score.js && node scripts/test-mcp.js",
+    "mcp": "node src/mcp.js",
+    "check": "node src/check.js"
+  },
+  "type": "commonjs",
+  "version": "1.0.0",
+  "bin": {
+    "long-tail-lifeline-mcp": "src/mcp.js",
+    "long-tail-check": "src/check.js"
+  }
+}

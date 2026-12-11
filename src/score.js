@@ -27,9 +27,25 @@
  *   STABLE   retention 35-80%
  *   THRIVING retention > 80%, or liquidity grown >= 20% above first sighting
  *            while keeping at least half of peak liquidity
+ *
+ * Cohort discipline (anti survivorship-bias):
+ *   The headline statistics describe the BIRTH COHORT only — pools that
+ *   were <= 7 days old when first sighted. Older pools picked up from the
+ *   trending list ("incumbents": Fartcoin, ZEC, ...) are already survivors
+ *   by construction; counting them inflates the survival rate, so they are
+ *   reported separately and never enter the headline numbers.
+ *   Within the cohort, a token is only JUDGED when the data can support a
+ *   verdict: peak liquidity >= $500 (below that it is STILLBORN — it never
+ *   had a market to lose) and either >= 3 observations or an observed
+ *   death (a pool seen alive and later seen under $500 is a fact, not an
+ *   inference). Everything else is INSUFFICIENT DATA — in particular a
+ *   token sighted once has 100% retention by construction and must not be
+ *   labelled THRIVING.
  */
 
 const DEAD_LIQUIDITY_USD = 500;
+const COHORT_MAX_POOL_AGE_DAYS = 7;
+const MIN_OBSERVATIONS_TO_JUDGE = 3;
 
 function median(values) {
   if (!values.length) return 0;
@@ -64,18 +80,42 @@ function analyzeToken(address, observations) {
   const ageHours = Math.max(0, hoursBetween(birth, last.ts));
 
   // --- status -------------------------------------------------------------
-  let status;
+  let rawStatus;
   if (
     latestLiquidity < DEAD_LIQUIDITY_USD ||
     (retentionPct < 5 && ageHours >= 24)
   ) {
-    status = 'DEAD';
+    rawStatus = 'DEAD';
   } else if (retentionPct > 80 || (latestLiquidity > firstLiquidity * 1.2 && retentionPct >= 50)) {
-    status = 'THRIVING';
+    rawStatus = 'THRIVING';
   } else if (retentionPct < 35) {
-    status = 'DYING';
+    rawStatus = 'DYING';
   } else {
-    status = 'STABLE';
+    rawStatus = 'STABLE';
+  }
+
+  // --- cohort discipline ----------------------------------------------------
+  // Pool age when we first sighted it decides cohort membership. Without a
+  // creation time we cannot prove the pool is young, so it is treated as an
+  // incumbent and kept out of the headline cohort.
+  const poolAgeAtFirstSeenDays = first.createdAt
+    ? Math.max(0, hoursBetween(first.createdAt, first.ts) / 24)
+    : null;
+  const cohort =
+    poolAgeAtFirstSeenDays !== null && poolAgeAtFirstSeenDays <= COHORT_MAX_POOL_AGE_DAYS
+      ? 'birth'
+      : 'incumbent';
+  const stillborn = peakLiquidity < DEAD_LIQUIDITY_USD;
+  const judged =
+    cohort === 'birth' &&
+    !stillborn &&
+    (obs.length >= MIN_OBSERVATIONS_TO_JUDGE || rawStatus === 'DEAD');
+
+  let status = rawStatus;
+  if (stillborn) {
+    status = 'STILLBORN';
+  } else if (obs.length < MIN_OBSERVATIONS_TO_JUDGE && rawStatus !== 'DEAD') {
+    status = 'INSUFFICIENT DATA';
   }
 
   // --- survival time --------------------------------------------------------
@@ -137,6 +177,12 @@ function analyzeToken(address, observations) {
     volumeTrendRatio: volumeTrendRatio === null ? null : Math.round(volumeTrendRatio * 100) / 100,
     score,
     status,
+    rawStatus,
+    cohort,
+    poolAgeAtFirstSeenDays:
+      poolAgeAtFirstSeenDays === null ? null : Math.round(poolAgeAtFirstSeenDays * 10) / 10,
+    stillborn,
+    judged,
     survivalHours: Math.round(survivalHours * 10) / 10,
     deathTs,
     liquiditySeries: liqSeries.map((v) => Math.round(v)),
@@ -153,30 +199,65 @@ function analyzeAll(observations) {
   const tokens = [...byAddress.entries()].map(([address, obs]) => analyzeToken(address, obs));
   tokens.sort((a, b) => b.score - a.score);
 
-  const alive = tokens.filter((t) => t.status !== 'DEAD');
-  const biggestSurvivor = alive.length
-    ? alive.reduce((best, t) => (t.latestLiquidity > best.latestLiquidity ? t : best), alive[0])
+  // Headline statistics describe the birth cohort only (see header). The
+  // denominator for the death rate is the JUDGED subset — stillborn pools
+  // and tokens with too few observations are counted and reported, but
+  // they neither inflate nor deflate the rate.
+  const cohortTokens = tokens.filter((t) => t.cohort === 'birth');
+  const incumbents = tokens.filter((t) => t.cohort === 'incumbent');
+  const judged = cohortTokens.filter((t) => t.judged);
+  const judgedDead = judged.filter((t) => t.status === 'DEAD');
+  const judgedAlive = judged.filter((t) => t.status !== 'DEAD');
+  const stillborn = cohortTokens.filter((t) => t.stillborn);
+  const insufficient = cohortTokens.filter((t) => !t.judged && !t.stillborn);
+
+  const biggestSurvivor = judgedAlive.length
+    ? judgedAlive.reduce((best, t) => (t.latestLiquidity > best.latestLiquidity ? t : best), judgedAlive[0])
     : null;
-  const collapses = tokens.filter((t) => t.peakLiquidity > 0);
+  const collapses = judged.filter((t) => t.peakLiquidity > 0);
   const biggestCollapse = collapses.length
     ? collapses.reduce((best, t) => (t.dropPct > best.dropPct ? t : best), collapses[0])
     : null;
 
+  const pct = (n, d) => (d ? Math.round((n / d) * 1000) / 10 : 0);
   const stats = {
     tokensTracked: tokens.length,
-    aliveCount: alive.length,
-    deadCount: tokens.length - alive.length,
-    alivePct: tokens.length ? Math.round((alive.length / tokens.length) * 1000) / 10 : 0,
-    medianSurvivalHours: Math.round(median(tokens.map((t) => t.survivalHours)) * 10) / 10,
+    observations: observations.length,
+    // Birth-cohort headline (the numbers the report leads with).
+    cohortTracked: cohortTokens.length,
+    cohortJudged: judged.length,
+    cohortDead: judgedDead.length,
+    cohortAlive: judgedAlive.length,
+    cohortDeathPct: pct(judgedDead.length, judged.length),
+    cohortAlivePct: pct(judgedAlive.length, judged.length),
+    stillbornCount: stillborn.length,
+    insufficientCount: insufficient.length,
+    incumbentCount: incumbents.length,
+    medianSurvivalHours: judged.length
+      ? Math.round(median(judged.map((t) => t.survivalHours)) * 10) / 10
+      : 0,
+    medianTimeToDeathHours: judgedDead.length
+      ? Math.round(median(judgedDead.map((t) => t.survivalHours)) * 10) / 10
+      : null,
     biggestSurvivor: biggestSurvivor
       ? { symbol: biggestSurvivor.symbol, address: biggestSurvivor.address, latestLiquidity: biggestSurvivor.latestLiquidity, score: biggestSurvivor.score }
       : null,
     biggestCollapse: biggestCollapse
       ? { symbol: biggestCollapse.symbol, address: biggestCollapse.address, dropPct: biggestCollapse.dropPct, peakLiquidity: biggestCollapse.peakLiquidity, latestLiquidity: biggestCollapse.latestLiquidity }
       : null,
+    // Kept for continuity with earlier reports; NOT the headline — these
+    // mix incumbents and unjudged tokens and overstate survival.
+    aliveCount: tokens.filter((t) => t.status !== 'DEAD' && t.status !== 'STILLBORN').length,
+    deadCount: tokens.filter((t) => t.status === 'DEAD').length,
   };
 
   return { tokens, stats };
 }
 
-module.exports = { analyzeAll, analyzeToken, DEAD_LIQUIDITY_USD };
+module.exports = {
+  analyzeAll,
+  analyzeToken,
+  DEAD_LIQUIDITY_USD,
+  COHORT_MAX_POOL_AGE_DAYS,
+  MIN_OBSERVATIONS_TO_JUDGE,
+};

@@ -82,7 +82,7 @@ function tokenCell(t) {
 function survivorRow(t) {
   return `<tr>
     <td>${tokenCell(t)}</td>
-    <td><span class="badge st-${t.status.toLowerCase()}">${t.status}</span></td>
+    <td><span class="badge st-${t.status.toLowerCase().replace(/ /g, '-')}">${t.status}</span></td>
     <td class="num"><strong>${t.score}</strong> ${scoreBar(t.score)}</td>
     <td class="num">${fmtDuration(t.ageHours)}</td>
     <td class="num">${fmtUsd(t.firstLiquidity)}</td>
@@ -108,14 +108,30 @@ function graveyardRow(t) {
   </tr>`;
 }
 
+function unjudgedRow(t) {
+  return `<tr>
+    <td>${tokenCell(t)}</td>
+    <td><span class="badge st-${t.status.toLowerCase().replace(/ /g, '-')}">${t.status}</span></td>
+    <td class="num">${t.observations}</td>
+    <td class="num">${fmtDuration(t.ageHours)}</td>
+    <td class="num">${fmtUsd(t.peakLiquidity)}</td>
+    <td class="num">${fmtUsd(t.latestLiquidity)}</td>
+    <td>${sparkline(t)}</td>
+  </tr>`;
+}
+
 function buildHtml(tokens, stats, generatedAt) {
-  const survivors = tokens.filter((t) => t.status !== 'DEAD');
+  const survivors = tokens.filter((t) => t.judged && t.status !== 'DEAD');
   const graveyard = tokens
-    .filter((t) => t.status === 'DEAD')
+    .filter((t) => t.judged && t.status === 'DEAD')
     .sort((a, b) => a.survivalHours - b.survivalHours);
+  const incumbents = tokens.filter((t) => t.cohort === 'incumbent');
+  const unjudged = tokens.filter((t) => t.cohort === 'birth' && !t.judged);
 
   const survivorRows = survivors.map(survivorRow).join('\n');
   const graveyardRows = graveyard.map(graveyardRow).join('\n');
+  const incumbentRows = incumbents.map(survivorRow).join('\n');
+  const unjudgedRows = unjudged.map(unjudgedRow).join('\n');
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -153,6 +169,9 @@ function buildHtml(tokens, stats, generatedAt) {
   .st-stable { background: #12314f; color: #5eb1ff; }
   .st-dying { background: #4a3408; color: #ffb84d; }
   .st-dead { background: #4a1216; color: #ff6b6b; }
+  .st-stillborn { background: #2a2f3d; color: #9aa3b8; }
+  .st-insufficient-data { background: #2a2f3d; color: #c9d2e4; }
+  .note { color: #9aa3b8; font-size: 13px; margin: -4px 0 12px; line-height: 1.55; }
   .scorebar { display: inline-block; width: 56px; height: 6px; background: #232b3f; border-radius: 3px;
               vertical-align: middle; margin-left: 6px; overflow: hidden; }
   .scorefill { display: block; height: 100%; background: linear-gradient(90deg, #9945ff, #14f195); }
@@ -168,18 +187,20 @@ function buildHtml(tokens, stats, generatedAt) {
 <div class="wrap">
   <header>
     <h1>Long-Tail <span class="accent">Lifeline</span></h1>
-    <p class="sub">Solana Token Survival Radar — an autonomous agent tracking how long newly launched
-    long-tail tokens actually live, using CoinGecko Onchain data. Generated ${esc(generatedAt)}.</p>
+    <p class="sub">Solana Token Survival Radar — an autonomous agent that keeps coming back to the same
+    newborn pools and records who is still alive, using CoinGecko Onchain data. Generated ${esc(generatedAt)}.</p>
   </header>
 
   <section class="cards">
-    <div class="card"><div class="label">Tokens tracked</div><div class="value">${stats.tokensTracked}</div>
-      <div class="detail">${stats.aliveCount} alive · ${stats.deadCount} dead</div></div>
-    <div class="card"><div class="label">Still alive</div><div class="value">${stats.alivePct}%</div>
-      <div class="detail">not in the graveyard (yet)</div></div>
-    <div class="card"><div class="label">Median survival</div><div class="value">${fmtDuration(stats.medianSurvivalHours)}</div>
-      <div class="detail">birth → death, or age so far</div></div>
-    <div class="card"><div class="label">Biggest survivor</div>
+    <div class="card"><div class="label">Birth cohort tracked</div><div class="value">${stats.cohortTracked}</div>
+      <div class="detail">pools ≤7 days old at first sighting · ${stats.observations} observations</div></div>
+    <div class="card"><div class="label">Cohort death rate</div><div class="value">${stats.cohortDeathPct}%</div>
+      <div class="detail">${stats.cohortDead} of ${stats.cohortJudged} judged tokens already dead</div></div>
+    <div class="card"><div class="label">Median time to death</div><div class="value">${stats.medianTimeToDeathHours === null ? '–' : fmtDuration(stats.medianTimeToDeathHours)}</div>
+      <div class="detail">birth → liquidity under $500 (upper bound at snapshot cadence)</div></div>
+    <div class="card"><div class="label">Stillborn / unjudged</div><div class="value">${stats.stillbornCount} / ${stats.insufficientCount}</div>
+      <div class="detail">never reached $500 liquidity / too few observations to call</div></div>
+    <div class="card"><div class="label">Biggest cohort survivor</div>
       <div class="value">${stats.biggestSurvivor ? esc(stats.biggestSurvivor.symbol) : '–'}</div>
       <div class="detail">${stats.biggestSurvivor ? `${fmtUsd(stats.biggestSurvivor.latestLiquidity)} liquidity · score ${stats.biggestSurvivor.score}` : 'no survivors'}</div></div>
     <div class="card"><div class="label">Biggest collapse</div>
@@ -187,27 +208,57 @@ function buildHtml(tokens, stats, generatedAt) {
       <div class="detail">${stats.biggestCollapse ? `-${stats.biggestCollapse.dropPct}% from ${fmtUsd(stats.biggestCollapse.peakLiquidity)} peak` : 'no collapses'}</div></div>
   </section>
 
-  <h2>🟢 Survivors</h2>
+  <h2 id="survivors">🟢 Survivors — birth cohort, judged</h2>
+  <p class="note">Newborn pools (≤7 days old when first sighted) with enough observations to judge.
+  Headline rates above use only this cohort; trending veterans are listed separately below so they
+  cannot inflate the survival rate.</p>
   ${survivors.length ? `<table>
     <thead><tr><th>Token</th><th>Status</th><th class="num">Score</th><th class="num">Age</th>
     <th class="num">First liq.</th><th class="num">Peak liq.</th><th class="num">Latest liq.</th>
     <th class="num">Retention</th><th class="num">Vol 24h</th><th class="num">Vol trend</th><th>Liquidity history</th></tr></thead>
     <tbody>${survivorRows}</tbody></table>` : '<div class="empty">No survivors. The long tail is a harsh place.</div>'}
 
-  <h2>⚰️ Graveyard</h2>
+  <h2 id="graveyard">⚰️ Graveyard — birth cohort, judged dead</h2>
   ${graveyard.length ? `<table>
     <thead><tr><th>Token</th><th class="num">Born</th><th class="num">Survived</th>
     <th class="num">Peak liq.</th><th class="num">Final liq.</th><th class="num">Collapse</th>
     <th class="num">Score</th><th>Liquidity history</th></tr></thead>
     <tbody>${graveyardRows}</tbody></table>` : '<div class="empty">No casualties yet.</div>'}
 
+  <h2 id="unjudged">❔ Not yet judged — stillborn &amp; insufficient data</h2>
+  <p class="note">Cohort pools we refuse to call: <em>STILLBORN</em> never reached $500 of liquidity;
+  <em>INSUFFICIENT DATA</em> have fewer than 3 observations (a token sighted once has 100% retention
+  by construction — labelling it THRIVING would be fiction). They are counted above but excluded
+  from the death-rate denominator.</p>
+  ${unjudged.length ? `<table>
+    <thead><tr><th>Token</th><th>Status</th><th class="num">Obs.</th><th class="num">Age</th>
+    <th class="num">Peak liq.</th><th class="num">Latest liq.</th><th>Liquidity history</th></tr></thead>
+    <tbody>${unjudgedRows}</tbody></table>` : '<div class="empty">Every cohort token has a verdict.</div>'}
+
+  <h2 id="incumbents">🏛️ Incumbents — trending veterans (excluded from headline)</h2>
+  <p class="note">${stats.incumbentCount} older pools picked up from the trending list. They are survivors
+  by construction — a months-old pool still trending has already beaten the odds the cohort is facing —
+  so they are tracked for context but never counted in the cohort death rate.</p>
+  ${incumbents.length ? `<table>
+    <thead><tr><th>Token</th><th>Status</th><th class="num">Score</th><th class="num">Age</th>
+    <th class="num">First liq.</th><th class="num">Peak liq.</th><th class="num">Latest liq.</th>
+    <th class="num">Retention</th><th class="num">Vol 24h</th><th class="num">Vol trend</th><th>Liquidity history</th></tr></thead>
+    <tbody>${incumbentRows}</tbody></table>` : '<div class="empty">No incumbents tracked.</div>'}
+
   <footer>
     <p><strong>How survival is scored (0–100):</strong> liquidity retention vs peak (40) +
     longevity up to 4 days (20) + trading activity / turnover (20) + liquidity trend (20).
     A token is <em>DEAD</em> when liquidity falls under $500 or retention drops below 5% after 24h+;
     <em>DYING</em> under 35% retention; <em>STABLE</em> at 35–80%; <em>THRIVING</em> above 80% or still growing.</p>
-    <p>Data source: CoinGecko Onchain API (Solana new &amp; trending pools). Token names link to Solscan.
-    This report is generated locally from <code>data/snapshots.json</code>; run <code>npm run snapshot</code> to extend the timeline.</p>
+    <p><strong>Methodology:</strong> the agent snapshots Solana new &amp; trending pools and re-observes every
+    pool it has ever tracked, building a longitudinal timeline per token. Headline statistics cover the
+    birth cohort only (pool ≤7 days old at first sighting) and, within it, only judged tokens
+    (peak liquidity ≥ $500 and ≥3 observations, or an observed death). Stillborn and
+    insufficient-data tokens are reported but excluded from the denominator; incumbents are excluded entirely.</p>
+    <p>Data by <a class="sym" href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko API</a>
+    (Onchain API, Solana new / trending / multi-pool endpoints). Token names link to Solscan.
+    This report is generated locally from <code>data/snapshots.json</code>; run <code>npm run snapshot</code> to extend the timeline,
+    or query the same data through the MCP server (<code>npm run mcp</code>) / <code>npm run check -- &lt;mint&gt;</code>.</p>
   </footer>
 </div>
 </body>
@@ -227,8 +278,11 @@ function generateReport() {
   fs.writeFileSync(htmlPath, buildHtml(tokens, stats, generatedAt), 'utf8');
 
   console.log(
-    `[report] ${tokens.length} tokens (${stats.aliveCount} alive, ${stats.deadCount} dead) ` +
-      `from ${observations.length} observations → report/index.html + report/data.json`
+    `[report] birth cohort ${stats.cohortTracked} (judged ${stats.cohortJudged}: ` +
+      `${stats.cohortDead} dead = ${stats.cohortDeathPct}%, ${stats.cohortAlive} alive; ` +
+      `stillborn ${stats.stillbornCount}, insufficient ${stats.insufficientCount}) ` +
+      `+ ${stats.incumbentCount} incumbents, from ${observations.length} observations ` +
+      `→ report/index.html + report/data.json`
   );
   return { tokens, stats };
 }
