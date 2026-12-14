@@ -8,10 +8,10 @@ An autonomous agent that keeps coming back to the same newborn Solana
 pools and records who is still alive — then answers other agents, over
 MCP, when they ask *"is this token dying?"*
 
-> **As of 2026-12-13:** 640 observations · 183 tokens tracked across
-> 5 snapshot days (2026-12-08 → 2026-12-13). Of the 152-pool birth
-> cohort, 97 can be judged so far — **25 are already dead (25.8%)**,
-> median time to death **24h**. 14 were stillborn, 41 are too new to call.
+> **As of 2026-12-14:** 854 observations · 210 tokens tracked across
+> 6 snapshot days (2026-12-08 → 2026-12-14). Of the 176-pool birth
+> cohort, 118 can be judged so far — **30 are already dead (25.4%)**,
+> median time to death **24h**. 16 were stillborn, 42 are too new to call.
 > Data by CoinGecko API.
 
 ![Report headline](docs/screenshots/report-headline.svg)
@@ -73,7 +73,9 @@ CoinGecko Onchain API ──► npm run snapshot ──► data/snapshots.json
    [2026-12-10](report/brief-2026-12-10.md) (8 newly dead, cohort death
    rate 30%) · [2026-12-11](report/brief-2026-12-11.md) (5 newly dead,
    cohort death rate 27.4%) · [2026-12-13](report/brief-2026-12-13.md)
-   (5 newly dead since 2026-12-11, cohort death rate 25.8%).
+   (5 newly dead since 2026-12-11, cohort death rate 25.8%) ·
+   [2026-12-14](report/brief-2026-12-14.md)
+   (5 newly dead since 2026-12-13, cohort death rate 25.4%).
 
 ## Cohort methodology — no survivorship bias
 
